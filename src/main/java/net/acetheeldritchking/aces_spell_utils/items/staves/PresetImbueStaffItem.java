@@ -1,51 +1,19 @@
 package net.acetheeldritchking.aces_spell_utils.items.staves;
 
-import io.redspace.ironsspellbooks.api.registry.SpellDataRegistryHolder;
-import io.redspace.ironsspellbooks.api.spells.IPresetSpellContainer;
-import io.redspace.ironsspellbooks.api.spells.ISpellContainer;
-import io.redspace.ironsspellbooks.api.spells.ISpellContainerMutable;
-import io.redspace.ironsspellbooks.api.spells.SpellData;
+import io.redspace.ironsspellbooks.item.spell_containers.ImbuedContainer;
 import io.redspace.ironsspellbooks.item.weapons.StaffItem;
 import io.redspace.ironsspellbooks.registries.ComponentRegistry;
-import net.minecraft.world.item.ItemStack;
+import io.redspace.skillcasting.data.skill.SkillData;
 
-import java.util.Arrays;
-import java.util.List;
-
-public class PresetImbueStaffItem extends StaffItem implements IPresetSpellContainer {
-    List<SpellData> spellData = null;
-    SpellDataRegistryHolder[] spellDataRegistryHolders;
-
-    public PresetImbueStaffItem(Properties properties, SpellDataRegistryHolder[] spellDataRegistryHolders) {
+public class PresetImbueStaffItem extends StaffItem {
+    public PresetImbueStaffItem(Properties properties) {
         super(properties);
-        this.spellDataRegistryHolders = spellDataRegistryHolders;
     }
 
-    public List<SpellData> getSpells()
+    public static Properties imbued(Properties properties, SkillData... skills)
     {
-        if (this.spellData == null)
-        {
-            this.spellData = Arrays.stream(this.spellDataRegistryHolders).map(SpellDataRegistryHolder::getSpellData).toList();
-            this.spellDataRegistryHolders = null;
-        }
-
-        return this.spellData;
-    }
-
-    @Override
-    public void initializeSpellContainer(ItemStack itemStack) {
-        if (itemStack != null)
-        {
-            if (!ISpellContainer.isSpellContainer(itemStack))
-            {
-                List<SpellData> spells = this.getSpells();
-                ISpellContainerMutable spellContainer = ISpellContainer.create(spells.size(), true, false).mutableCopy();
-                spells.forEach((spellData) -> {
-                    spellContainer.addSpell(spellData.getSpell(), spellData.getLevel(), true);
-                });
-
-                itemStack.set(ComponentRegistry.SPELL_CONTAINER, spellContainer.toImmutable());
-            }
-        }
+        return properties.component(
+                ComponentRegistry.IMBUED_SPELL_CONTAINER,
+                ImbuedContainer.create(false, skills));
     }
 }
