@@ -1,8 +1,8 @@
 package net.acetheeldritchking.aces_spell_utils.entity.mobs;
 
 import io.redspace.ironsspellbooks.IronsSpellbooks;
-import io.redspace.ironsspellbooks.entity.mobs.IAnimatedAttacker;
 import io.redspace.ironsspellbooks.entity.mobs.wizards.fire_boss.NotIdioticNavigation;
+import io.redspace.skillcasting.animation.IAnimatedAttacker;
 import net.acetheeldritchking.aces_spell_utils.AcesSpellUtils;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.SynchedEntityData;

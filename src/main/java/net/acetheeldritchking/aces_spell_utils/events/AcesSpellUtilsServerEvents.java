@@ -1,18 +1,13 @@
 package net.acetheeldritchking.aces_spell_utils.events;
 
-import io.redspace.ironsspellbooks.api.events.SpellDamageEvent;
 import io.redspace.ironsspellbooks.api.magic.MagicData;
-import io.redspace.ironsspellbooks.api.magic.SpellSelectionManager;
 import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
-import io.redspace.ironsspellbooks.api.spells.SpellData;
+import io.redspace.ironsspellbooks.api.spells.SpellDamageSource;
 import io.redspace.ironsspellbooks.capabilities.magic.MagicManager;
-import io.redspace.ironsspellbooks.damage.SpellDamageSource;
 import io.redspace.ironsspellbooks.entity.spells.AbstractMagicProjectile;
 import io.redspace.ironsspellbooks.network.SyncManaPacket;
-import io.redspace.ironsspellbooks.player.ClientMagicData;
 import net.acetheeldritchking.aces_spell_utils.AcesSpellUtils;
 import net.acetheeldritchking.aces_spell_utils.entity.mobs.IKeepInventoryEntity;
-import net.acetheeldritchking.aces_spell_utils.items.weapons.MagicGunItem;
 import net.acetheeldritchking.aces_spell_utils.registries.ASAttributeRegistry;
 import net.acetheeldritchking.aces_spell_utils.registries.ASAttachmentRegistry;
 import net.acetheeldritchking.aces_spell_utils.utils.ASTags;
@@ -23,8 +18,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodData;
@@ -35,8 +28,6 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.*;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.List;
 import java.util.function.Predicate;
@@ -57,7 +48,7 @@ public class AcesSpellUtilsServerEvents {
      * Code for Magic Gun functionality <p>
      * Casts spell on Magic Gun use
      */
-    @SubscribeEvent
+    /*@SubscribeEvent
     public static void onUseItem(PlayerInteractEvent.RightClickItem event)
     {
         var player = event.getEntity();
@@ -139,7 +130,7 @@ public class AcesSpellUtilsServerEvents {
             }
             event.setCanceled(true);
         }
-    }
+    }*/
 
     /**
      * MANA STEAL <p>
@@ -170,7 +161,7 @@ public class AcesSpellUtilsServerEvents {
         //Cancels if Attribute is 0 to avoid unnecessary calculations
         if (manaStealAttr <= 0) return;
 
-        var attackerMagicData = MagicData.getPlayerMagicData(serverPlayer);
+        var attackerMagicData = MagicData.get(serverPlayer);
         int attackerMaxMana = (int) serverPlayer.getAttributeValue(AttributeRegistry.MAX_MANA);
         int attackerOriginalMana = (int) attackerMagicData.getMana();
 
@@ -179,7 +170,7 @@ public class AcesSpellUtilsServerEvents {
         //Check if target is a player for reducing their mana && if the config is enabled
         if (target instanceof ServerPlayer victim && AcesSpellUtilsConfig.manaStealDrain == true)
         {
-            var victimMagicData = MagicData.getPlayerMagicData(victim);
+            var victimMagicData = MagicData.get(victim);
             int victimMaxMana = (int) victim.getAttributeValue(AttributeRegistry.MAX_MANA);
             int victimOriginalMana = (int) victimMagicData.getMana();
             //Final check for applying Mana Steal
@@ -191,12 +182,12 @@ public class AcesSpellUtilsServerEvents {
             //Remove stolen mana from victim
             int victimFinalMana = victimOriginalMana - stolenMana;
             victimMagicData.setMana(victimFinalMana);
-            PacketDistributor.sendToPlayer(serverPlayer, new SyncManaPacket(victimMagicData));
+            SyncManaPacket.syncFor(victim);
 
             //Add stolen mana to Attacker
             int attackerFinalMana = Math.min(attackerOriginalMana + stolenMana, attackerMaxMana);
             attackerMagicData.setMana(attackerFinalMana);
-            PacketDistributor.sendToPlayer(serverPlayer, new SyncManaPacket(attackerMagicData));
+            SyncManaPacket.syncFor(serverPlayer);
 
             if (AcesSpellUtilsConfig.devMode == true)
             {
@@ -209,7 +200,7 @@ public class AcesSpellUtilsServerEvents {
             //Add "Stolen" mana to Attacker
             int attackerFinalMana = Math.min(attackerOriginalMana + potentialStolenMana, attackerMaxMana);
             attackerMagicData.setMana(attackerFinalMana);
-            PacketDistributor.sendToPlayer(serverPlayer, new SyncManaPacket(attackerMagicData));
+            SyncManaPacket.syncFor(serverPlayer);
 
             if (AcesSpellUtilsConfig.devMode == true)
             {
@@ -368,9 +359,9 @@ public class AcesSpellUtilsServerEvents {
      * Ignores magic resistance
      */
     @SubscribeEvent
-    public static void spellResPenetrationEvent(SpellDamageEvent event) {
+    public static void spellResPenetrationEvent(LivingIncomingDamageEvent event) {
         var victim = event.getEntity();
-        var attacker = event.getSpellDamageSource().getEntity();
+        var attacker = event.getSource().getEntity();
         if (!(attacker instanceof LivingEntity livingEntity)) return;
 
         //Check if attribute exists
@@ -390,7 +381,7 @@ public class AcesSpellUtilsServerEvents {
         if (spellResAttr <= 1) return;
 
         // Make sure the source is from magic
-        if (event.getSpellDamageSource() instanceof SpellDamageSource spellDamage)
+        if (event.getSource() instanceof SpellDamageSource spellDamage)
         {
             float baseDamage = event.getOriginalAmount();
             float baseResist = getResist(victim, spellDamage.spell().getSchoolType());

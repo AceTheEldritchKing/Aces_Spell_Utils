@@ -72,7 +72,7 @@ public class AcesSpellUtilsClient {
 
         MinecraftInstanceHelper.ifPlayerPresent((player) ->
         {
-            var localPlayer = (LocalPlayer) player;
+           /* var localPlayer = (LocalPlayer) player;
             var lines = event.getToolTip();
             boolean advanced = event.getFlags().isAdvanced();
 
@@ -80,7 +80,7 @@ public class AcesSpellUtilsClient {
             if (stack.getItem() instanceof MagicGunItem)
             {
                 ASUtils.handleCastingImplementTooltip(stack, localPlayer, lines, advanced);
-            }
+            }*/
         });
     }
 

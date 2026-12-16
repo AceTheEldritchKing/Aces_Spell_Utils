@@ -1,17 +1,13 @@
 package net.acetheeldritchking.aces_spell_utils.entity.mobs;
 
 import io.redspace.ironsspellbooks.IronsSpellbooks;
-import io.redspace.ironsspellbooks.api.entity.IMagicEntity;
 import io.redspace.ironsspellbooks.api.magic.MagicData;
-import io.redspace.ironsspellbooks.api.magic.SpellSelectionManager;
 import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
-import io.redspace.ironsspellbooks.api.spells.CastSource;
-import io.redspace.ironsspellbooks.api.spells.CastType;
-import io.redspace.ironsspellbooks.api.spells.SpellData;
-import io.redspace.ironsspellbooks.capabilities.magic.SyncedSpellData;
 import io.redspace.ironsspellbooks.entity.mobs.abstract_spell_casting_mob.AbstractSpellCastingMob;
 import io.redspace.ironsspellbooks.spells.fire.BurningDashSpell;
+import io.redspace.skillcasting.data.SkillcastingData;
+import io.redspace.skillcasting.data.cast.CastType;
 import net.acetheeldritchking.aces_spell_utils.AcesSpellUtils;
 import net.acetheeldritchking.aces_spell_utils.utils.ASTags;
 import net.acetheeldritchking.aces_spell_utils.utils.ASUtils;
@@ -33,9 +29,9 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 
 // Used for making custom mob models and allow them to have custom spell casting animations
 // TO DO: Make tags for stomp spells and slash spells to have their own casting animation
-public abstract class UniqueAbstractSpellCastingMob extends AbstractSpellCastingMob implements GeoEntity, IMagicEntity {
+public abstract class UniqueAbstractSpellCastingMob extends AbstractSpellCastingMob implements GeoEntity {
     private static final EntityDataAccessor<Boolean> DATA_CANCEL_CAST = SynchedEntityData.defineId(UniqueAbstractSpellCastingMob.class, EntityDataSerializers.BOOLEAN);
-    private SpellData castingSpell;
+    private SkillcastingData castingSpell;
     protected AbstractSpell lastCastSpellType = SpellRegistry.none();
     protected AbstractSpell instantCastSpellType = SpellRegistry.none();
     protected boolean cancelCastAnimation = false;
@@ -46,7 +42,6 @@ public abstract class UniqueAbstractSpellCastingMob extends AbstractSpellCasting
 
     public UniqueAbstractSpellCastingMob(EntityType<? extends PathfinderMob> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
-        this.playerMagicData.setSyncedData(new SyncedSpellData(this));
         this.noCulling = true;
         this.lookControl = this.createLookControl();
     }
@@ -107,59 +102,9 @@ public abstract class UniqueAbstractSpellCastingMob extends AbstractSpellCasting
         this.castingSpell = null;
     }
 
-    public void setSyncedSpellData(SyncedSpellData syncedSpellData) {
-        if (this.level().isClientSide) {
-            boolean isCasting = this.playerMagicData.isCasting();
-            this.playerMagicData.setSyncedData(syncedSpellData);
-            this.castingSpell = this.playerMagicData.getCastingSpell();
-            IronsSpellbooks.LOGGER.debug("ASCM.setSyncedSpellData playerMagicData:{}, priorIsCastingState:{}, spell:{}", new Object[]{this.playerMagicData, isCasting, this.castingSpell});
-            if (this.castingSpell != null) {
-                if (!this.playerMagicData.isCasting() && isCasting) {
-                    this.castComplete();
-                } else if (this.playerMagicData.isCasting() && !isCasting) {
-                    AbstractSpell spell = this.playerMagicData.getCastingSpell().getSpell();
-                    this.initiateCastSpell(spell, this.playerMagicData.getCastingSpellLevel());
-                    if (this.castingSpell.getSpell().getCastType() == CastType.INSTANT) {
-                        this.instantCastSpellType = this.castingSpell.getSpell();
-                        this.castingSpell.getSpell().onClientPreCast(this.level(), this.castingSpell.getLevel(), this, InteractionHand.MAIN_HAND, this.playerMagicData);
-                        this.castComplete();
-                    }
-                }
-
-            }
-        }
-    }
-
+    @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
-        if (this.recreateSpell) {
-            this.recreateSpell = false;
-            SyncedSpellData syncedSpellData = this.playerMagicData.getSyncedData();
-            AbstractSpell spell = SpellRegistry.getSpell(syncedSpellData.getCastingSpellId());
-            this.initiateCastSpell(spell, syncedSpellData.getCastingSpellLevel());
-        }
-
-        if (this.castingSpell != null) {
-            this.playerMagicData.handleCastDuration();
-            if (this.playerMagicData.isCasting()) {
-                this.castingSpell.getSpell().onServerCastTick(this.level(), this.castingSpell.getLevel(), this, this.playerMagicData);
-            }
-
-            IronsSpellbooks.LOGGER.debug("ASCM.customServerAiStep.1");
-            this.forceLookAtTarget(this.getTarget());
-            if (this.playerMagicData.getCastDurationRemaining() <= 0) {
-                IronsSpellbooks.LOGGER.debug("ASCM.customServerAiStep.2");
-                if (this.castingSpell.getSpell().getCastType() == CastType.LONG || this.castingSpell.getSpell().getCastType() == CastType.INSTANT) {
-                    IronsSpellbooks.LOGGER.debug("ASCM.customServerAiStep.3");
-                    this.castingSpell.getSpell().onCast(this.level(), this.castingSpell.getLevel(), this, CastSource.MOB, this.playerMagicData);
-                }
-
-                this.castComplete();
-            } else if (this.castingSpell.getSpell().getCastType() == CastType.CONTINUOUS && (this.playerMagicData.getCastDurationRemaining() + 1) % 10 == 0) {
-                this.castingSpell.getSpell().onCast(this.level(), this.castingSpell.getLevel(), this, CastSource.MOB, this.playerMagicData);
-            }
-
-        }
     }
 
     public void initiateCastSpell(AbstractSpell spell, int spellLevel) {
@@ -200,11 +145,7 @@ public abstract class UniqueAbstractSpellCastingMob extends AbstractSpellCasting
     }
 
     public boolean isCasting() {
-        return this.playerMagicData.isCasting();
-    }
-
-    public void setBurningDashDirectionData() {
-        this.playerMagicData.setAdditionalCastData(new BurningDashSpell.BurningDashDirectionOverrideCastData());
+        return SkillcastingData.get(this).isCasting();
     }
 
     private void forceLookAtTarget(LivingEntity target) {
@@ -412,19 +353,11 @@ public abstract class UniqueAbstractSpellCastingMob extends AbstractSpellCasting
     @Override
     public void readAdditionalSaveData(CompoundTag pCompound) {
         super.readAdditionalSaveData(pCompound);
-        SyncedSpellData syncedSpellData = new SyncedSpellData(this);
-        syncedSpellData.loadNBTData(pCompound, this.level().registryAccess());
-        if (syncedSpellData.isCasting()) {
-            this.recreateSpell = true;
-        }
-
-        this.playerMagicData.setSyncedData(syncedSpellData);
     }
 
     @Override
     public void addAdditionalSaveData(CompoundTag pCompound) {
         super.addAdditionalSaveData(pCompound);
-        this.playerMagicData.getSyncedData().saveNBTData(pCompound, this.level().registryAccess());
     }
 
     @Override

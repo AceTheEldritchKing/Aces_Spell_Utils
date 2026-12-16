@@ -3,12 +3,10 @@ package net.acetheeldritchking.aces_spell_utils.utils;
 import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
 import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
-import io.redspace.ironsspellbooks.api.spells.CastType;
-import io.redspace.ironsspellbooks.api.spells.SpellData;
 import io.redspace.ironsspellbooks.capabilities.magic.MagicManager;
-import io.redspace.ironsspellbooks.config.ServerConfigs;
-import io.redspace.ironsspellbooks.player.ClientMagicData;
-import io.redspace.ironsspellbooks.util.TooltipsUtils;
+import io.redspace.skillcasting.data.CastContext;
+import io.redspace.skillcasting.data.cast.CastType;
+import io.redspace.skillcasting.registry.SkillcastingRegistries;
 import net.minecraft.ChatFormatting;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementProgress;
@@ -83,9 +81,9 @@ public class ASUtils {
 
         for (var spell : SpellRegistry.getEnabledSpells())
         {
-            SpellRegistry.REGISTRY.getHolder(spell.getSpellResource()).ifPresent(
+            SkillcastingRegistries.SKILL_REGISTRY.getHolder(spell.getSkillId()).ifPresent(
                     s -> {
-                        if (s.is(tag))
+                        if (s.is(tag.location()))
                         {
                             list.add(spell);
                         }
@@ -232,32 +230,32 @@ public class ASUtils {
     // Scale damage based on other attributes
     // They also scale off of spell power as these are intended to be used for ISS spells, but they can be used for other things as well
     // Update: Instead, we're getting the existing spell power from the spell itself and then adding the extra attribute to it
-    public static float getDamageForAttributes(AbstractSpell spell, LivingEntity entity, int spellLevel, Holder<Attribute> attr1, float modifier)
+    public static float getDamageForAttributes(AbstractSpell spell, LivingEntity entity, CastContext castContext, Holder<Attribute> attr1, float modifier)
     {
         double attrValue1 = entity.getAttributeValue(attr1);
 
-        float damage = (float) (modifier * (spell.getSpellPower(spellLevel, entity) + attrValue1));
+        float damage = (float) (modifier * (spell.getSpellPower(castContext) + attrValue1));
 
         return damage;
     }
 
-    public static float getDamageForAttributes(AbstractSpell spell, LivingEntity entity, int spellLevel, Holder<Attribute> attr1, Holder<Attribute> attr2, float modifier)
+    public static float getDamageForAttributes(AbstractSpell spell, LivingEntity entity, CastContext castContext, Holder<Attribute> attr1, Holder<Attribute> attr2, float modifier)
     {
         double attrValue1 = entity.getAttributeValue(attr1);
         double attrValue2 = entity.getAttributeValue(attr2);
 
-        float damage = (float) (modifier * (spell.getSpellPower(spellLevel, entity) + attrValue1 + attrValue2));
+        float damage = (float) (modifier * (spell.getSpellPower(castContext) + attrValue1 + attrValue2));
 
         return damage;
     }
 
-    public static float getDamageForAttributes(AbstractSpell spell, LivingEntity entity, int spellLevel, Holder<Attribute> attr1, Holder<Attribute> attr2, Holder<Attribute> attr3, float modifier)
+    public static float getDamageForAttributes(AbstractSpell spell, LivingEntity entity, CastContext castContext, Holder<Attribute> attr1, Holder<Attribute> attr2, Holder<Attribute> attr3, float modifier)
     {
         double attrValue1 = entity.getAttributeValue(attr1);
         double attrValue2 = entity.getAttributeValue(attr2);
         double attrValue3 = entity.getAttributeValue(attr3);
 
-        float damage = (float) (modifier * (spell.getSpellPower(spellLevel, entity) + attrValue1 + attrValue2 + attrValue3));
+        float damage = (float) (modifier * (spell.getSpellPower(castContext) + attrValue1 + attrValue2 + attrValue3));
 
         return damage;
     }
@@ -335,24 +333,6 @@ public class ASUtils {
     public static float basicDamageCap(float amount, float min, float max)
     {
         return Mth.clamp(amount, min, max);
-    }
-
-    // ISS has their casting tooltip private so I gotta retype it all out
-    public static void handleCastingImplementTooltip(ItemStack stack, LocalPlayer player, List<Component> lines, boolean advanced)
-    {
-        var spellSlot = ClientMagicData.getSpellSelectionManager().getSelection();
-        if (spellSlot != null && spellSlot.spellData != SpellData.EMPTY)
-        {
-            var addLines = TooltipsUtils.formatActiveSpellTooltip(stack, spellSlot.spellData, spellSlot.getCastSource(), player);
-            // Header
-            addLines.add(1, Component.translatable("tooltip.irons_spellbooks.casting_implement_tooltip").withStyle(ChatFormatting.GRAY));
-            // Indent
-            addLines.set(2, Component.literal(" ").append(addLines.get(2)));
-            // Keybind
-            addLines.add(Component.literal(" ").append(Component.translatable("tooltip.irons_spellbooks.press_to_cast_active", Component.keybind("key.use")).withStyle(ChatFormatting.GOLD)));
-            int i = advanced ? TooltipsUtils.indexOfAdvancedText(lines, stack) : lines.size();
-            lines.addAll(i < 0 ? lines.size() : i, addLines);
-        }
     }
 
     //Convert a BlockPos into a ChunkPos
