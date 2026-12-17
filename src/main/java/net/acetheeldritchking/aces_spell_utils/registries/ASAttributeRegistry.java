@@ -1,7 +1,5 @@
 package net.acetheeldritchking.aces_spell_utils.registries;
 
-import io.redspace.ironsspellbooks.api.attribute.MagicPercentAttribute;
-import io.redspace.ironsspellbooks.api.attribute.MagicRangedAttribute;
 import net.acetheeldritchking.aces_spell_utils.AcesSpellUtils;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
@@ -25,10 +23,10 @@ public class ASAttributeRegistry {
      * Normal Attributes
      */
     // Mana Steal
-    public static final DeferredHolder<Attribute, Attribute> MANA_STEAL = registerMagicPercentageAttribute("mana_steal", 0.0D, -100, 10000.0D);
+    public static final DeferredHolder<Attribute, Attribute> MANA_STEAL = registerPercentageAttribute("mana_steal", 0.0D, -100, 10000.0D);
 
     // Mana Rend
-    public static final DeferredHolder<Attribute, Attribute> MANA_REND = registerMagicPercentageAttribute("mana_rend", 0.0D, -100, 100.0D);
+    public static final DeferredHolder<Attribute, Attribute> MANA_REND = registerPercentageAttribute("mana_rend", 0.0D, -100, 100.0D);
 
     // Goliath Slayer
     public static final DeferredHolder<Attribute, Attribute> GOLIATH_SLAYER = registerPercentageAttribute("goliath_slayer", 0.0D, -100, 100.0D);
@@ -66,13 +64,13 @@ public class ASAttributeRegistry {
     /**
      * Magic School Attributes
      */
-    // Ritual
-    public static final DeferredHolder<Attribute, Attribute> RITUAL_MAGIC_RESIST = registerResistanceAttribute("ritual");
-    public static final DeferredHolder<Attribute, Attribute> RITUAL_MAGIC_POWER = registerPowerAttribute("ritual");
+    // Occult (renamed from Ritual)
+    public static final DeferredHolder<Attribute, Attribute> OCCULT_MAGIC_RESIST = registerResistanceAttribute("occult");
+    public static final DeferredHolder<Attribute, Attribute> OCCULT_MAGIC_POWER = registerPowerAttribute("occult");
 
-    // Hydro
-    public static final DeferredHolder<Attribute, Attribute> HYDRO_MAGIC_RESIST = registerResistanceAttribute("hydro");
-    public static final DeferredHolder<Attribute, Attribute> HYDRO_MAGIC_POWER = registerPowerAttribute("hydro");
+    // Aqua (renamed from Hydro) //
+    public static final DeferredHolder<Attribute, Attribute> AQUA_MAGIC_RESIST = registerResistanceAttribute("aqua");
+    public static final DeferredHolder<Attribute, Attribute> AQUA_MAGIC_POWER = registerPowerAttribute("aqua");
 
     // Technomancy
     public static final DeferredHolder<Attribute, Attribute> TECHNOMANCY_MAGIC_RESIST = registerResistanceAttribute("technomancy");
@@ -96,29 +94,15 @@ public class ASAttributeRegistry {
     private static DeferredHolder<Attribute, Attribute> registerResistanceAttribute(String id)
     {
         return ATTRIBUTES.register(id + "_magic_resist", () ->
-                (new MagicPercentAttribute("attribute.aces_spell_utils." + id + "_magic_resist",
+                (new PercentageAttribute("attribute.aces_spell_utils." + id + "_magic_resist",
                         1.0D, -100, 100).setSyncable(true)));
     }
 
     private static DeferredHolder<Attribute, Attribute> registerPowerAttribute(String id)
     {
         return ATTRIBUTES.register(id + "_spell_power", () ->
-                (new MagicPercentAttribute("attribute.aces_spell_utils." + id + "_spell_power",
+                (new PercentageAttribute("attribute.aces_spell_utils." + id + "_spell_power",
                         1.0D, -100, 100).setSyncable(true)));
-    }
-
-    private static DeferredHolder<Attribute, Attribute> registerMagicRangedAttribute(String id, double defaultVal, double minVal, double maxVal)
-    {
-        return ATTRIBUTES.register(id, () ->
-                (new MagicRangedAttribute("attribute.aces_spell_utils." + id,
-                        defaultVal, minVal, maxVal).setSyncable(true)));
-    }
-
-    private static DeferredHolder<Attribute, Attribute> registerMagicPercentageAttribute(String id, double defaultVal, double minVal, double maxVal)
-    {
-        return ATTRIBUTES.register(id, () ->
-                (new MagicPercentAttribute("attribute.aces_spell_utils." + id,
-                        defaultVal, minVal, maxVal).setSyncable(true)));
     }
 
     private static DeferredHolder<Attribute, Attribute> registerRangedAttribute(String id, double defaultVal, double minVal, double maxVal)

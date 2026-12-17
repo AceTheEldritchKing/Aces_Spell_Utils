@@ -58,6 +58,7 @@ public class AcesSpellUtils {
         ASSchoolRegistry.register(modEventBus);
         ASParticleRegistry.register(modEventBus);
         ASAttachmentRegistry.register(modEventBus);
+        ASSpellcastingComponentTypes.register(modEventBus);
 
         NeoForge.EVENT_BUS.register(this);
 

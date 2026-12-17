@@ -1,18 +1,18 @@
 package net.acetheeldritchking.aces_spell_utils.items.weapons.maces;
 
 import io.redspace.ironsspellbooks.api.util.Utils;
+import net.acetheeldritchking.aces_spell_utils.items.weapons.ExtendedMaceItem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.TooltipFlag;
 
 import java.util.List;
 
-public class ActiveAndPassiveAbilityMaceItem extends ImbueableMaceItem {
-    public ActiveAndPassiveAbilityMaceItem(Tier pTier, Properties properties) {
-        super(pTier, properties);
+public class ActiveAndPassiveAbilityMaceItem extends ExtendedMaceItem {
+    public ActiveAndPassiveAbilityMaceItem(Properties properties) {
+        super(properties);
     }
 
     public int getPassiveCooldownTicks() {

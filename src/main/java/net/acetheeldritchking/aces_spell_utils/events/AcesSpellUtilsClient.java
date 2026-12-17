@@ -1,6 +1,5 @@
 package net.acetheeldritchking.aces_spell_utils.events;
 
-import io.redspace.ironsspellbooks.render.ClientStaffItemExtensions;
 import io.redspace.ironsspellbooks.util.MinecraftInstanceHelper;
 import net.acetheeldritchking.aces_spell_utils.AcesSpellUtils;
 import net.acetheeldritchking.aces_spell_utils.client.chromaticaberration.ChromaticAberrationEffect;
@@ -12,16 +11,11 @@ import net.acetheeldritchking.aces_spell_utils.client.ribbon.RibbonManager;
 import net.acetheeldritchking.aces_spell_utils.client.shake.ShakeManager;
 import net.acetheeldritchking.aces_spell_utils.client.ribbon.RibbonRenderer;
 import net.acetheeldritchking.aces_spell_utils.client.roar.RoarEffect;
-import net.acetheeldritchking.aces_spell_utils.items.weapons.MagicGunItem;
-import net.acetheeldritchking.aces_spell_utils.registries.ExampleItemRegistry;
-import net.acetheeldritchking.aces_spell_utils.utils.ASUtils;
 import net.acetheeldritchking.aces_spell_utils.utils.boss_music.BossMusicManager;
 import net.acetheeldritchking.aces_spell_utils.utils.boss_music.UniqueBossMusicManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.util.Mth;
-import net.minecraft.client.renderer.entity.NoopRenderer;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -31,11 +25,9 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RenderGuiEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
-import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 // This class will not load on dedicated servers. Accessing client side code from here is safe.

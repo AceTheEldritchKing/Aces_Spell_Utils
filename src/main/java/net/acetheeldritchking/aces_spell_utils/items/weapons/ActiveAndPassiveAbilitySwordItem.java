@@ -1,8 +1,5 @@
 package net.acetheeldritchking.aces_spell_utils.items.weapons;
 
-import io.redspace.ironsspellbooks.api.item.weapons.ExtendedSwordItem;
-import io.redspace.ironsspellbooks.api.item.weapons.MagicSwordItem;
-import io.redspace.ironsspellbooks.api.registry.SpellDataRegistryHolder;
 import io.redspace.ironsspellbooks.api.util.Utils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
@@ -13,7 +10,7 @@ import net.minecraft.world.item.TooltipFlag;
 
 import java.util.List;
 
-public class ActiveAndPassiveAbilitySwordItem extends ExtendedSwordItem {
+public class ActiveAndPassiveAbilitySwordItem extends ASExtendedSwordItem {
     public ActiveAndPassiveAbilitySwordItem(Tier pTier, Properties pProperties) {
         super(pTier, pProperties);
     }

@@ -1,12 +1,13 @@
 package net.acetheeldritchking.aces_spell_utils.spells;
 
-import io.redspace.ironsspellbooks.api.events.SpellSummonEvent;
 import io.redspace.ironsspellbooks.api.magic.MagicData;
-import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
-import io.redspace.ironsspellbooks.api.spells.CastSource;
-import io.redspace.ironsspellbooks.api.spells.ICastDataSerializable;
+import io.redspace.ironsspellbooks.api.spells.SpellcastingComponentTypes;
 import io.redspace.ironsspellbooks.capabilities.magic.*;
+import io.redspace.skillcasting.data.CastContext;
+import io.redspace.skillcasting.data.recast.RecastConfig;
+import io.redspace.skillcasting.summon.SummonManager;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -14,54 +15,47 @@ import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.NeoForge;
 
 import javax.annotation.Nullable;
+import java.util.Optional;
 import java.util.function.Supplier;
 
 public abstract class AbstractSummonSpell extends ExtendedAbstractSpell {
+    // Override this for how long you want the summon to be
+    protected abstract int summonDurationTicks();
+
     @Override
-    public ICastDataSerializable getEmptyCastData() {
-        return new SummonedEntitiesCastData();
+    public Optional<RecastConfig> provideRecastConfig(CastContext castContext) {
+        return Optional.of(new RecastConfig(2, summonDurationTicks()));
+    }
+
+    // Override this for summon count
+    protected abstract int summonCount();
+
+    @Override
+    public void buildContextComponents(CastContext castContext) {
+        super.buildContextComponents(castContext);
+        castContext.set(SpellcastingComponentTypes.SUMMON_COUNT, summonCount());
     }
 
     @Override
-    public int getRecastCount(int spellLevel, @Nullable LivingEntity entity) {
-        return 2;
-    }
-
-    @Override
-    public void onRecastFinished(ServerPlayer serverPlayer, RecastInstance recastInstance, RecastResult recastResult, ICastDataSerializable castDataSerializable) {
-        if (SummonManager.recastFinishedHelper(serverPlayer, recastInstance, recastResult, castDataSerializable)) {
-            super.onRecastFinished(serverPlayer, recastInstance, recastResult, castDataSerializable);
+    public void onCast(ServerLevel level, CastContext castContext) {
+        if (castContext.getSkillcastingData().recasts().hasRecast(this))
+        {
+            return;
         }
+
+        onSummoningCast(level, castContext);
     }
 
-    /**
-     * Called when summon should occur
-     *
-     * @return How long the summoned entity should last
-     */
-    protected abstract int onSummoningCast(Level level, int spellLevel, LivingEntity caster, CastSource castSource, MagicData playerMagicData, SummonedEntitiesCastData castData);
+    protected abstract int onSummoningCast(Level level, CastContext castContext);
 
-    @Override
-    public void onCast(Level level, int spellLevel, LivingEntity entity, CastSource castSource, MagicData playerMagicData) {
-        PlayerRecasts recasts = playerMagicData.getPlayerRecasts();
-        if (!recasts.hasRecastForSpell(this)) {
-            var castData = new SummonedEntitiesCastData();
-            var summonTimer = onSummoningCast(level, spellLevel, entity, castSource, playerMagicData, castData);
-
-            RecastInstance recastInstance = new RecastInstance(this.getSpellId(), spellLevel, getRecastCount(spellLevel, entity), summonTimer, castSource, castData);
-            recasts.addRecast(recastInstance, playerMagicData);
-        }
-        super.onCast(level, spellLevel, entity, castSource, playerMagicData);
-    }
-
-    protected <K extends Mob> void spawnHelper(double x, double y, double z, LivingEntity caster, Level level, int summonTimer, SummonedEntitiesCastData castData, Supplier<K> entitySupplier, ResourceLocation spellId, int spellLevel) {
+    protected <K extends Mob> void spawnHelper(double x, double y, double z, CastContext castContext, Level level, int summonTimer, Supplier<K> entitySupplier) {
         K entity = entitySupplier.get();
 
         entity.moveTo(x, y, z);
 
-        var event = NeoForge.EVENT_BUS.post(new SpellSummonEvent<>(caster, entity, spellId, spellLevel)).getCreature();
+        //var event = NeoForge.EVENT_BUS.post(new SpellSummonEvent<>(caster, entity, spellId, spellLevel)).getCreature();
 
-        level.addFreshEntity(event);
-        SummonManager.initSummon(caster, event, summonTimer, castData);
+        level.addFreshEntity(entity);
+        SummonManager.summon(castContext, entity, summonTimer);
     }
 }

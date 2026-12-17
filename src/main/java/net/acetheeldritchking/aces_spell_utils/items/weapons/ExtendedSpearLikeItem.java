@@ -4,7 +4,6 @@ import io.redspace.ironslib.kinetic_weapon.AttackRange;
 import io.redspace.ironslib.kinetic_weapon.KineticWeapon;
 import io.redspace.ironslib.kinetic_weapon.UseEffects;
 import io.redspace.ironslib.registry.IronsLibRegistries;
-import io.redspace.ironsspellbooks.api.item.weapons.ExtendedSwordItem;
 import io.redspace.ironsspellbooks.item.weapons.IronsWeaponTier;
 import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvent;
@@ -14,7 +13,7 @@ import net.minecraft.world.item.Tier;
 
 import java.util.Optional;
 
-public class ExtendedSpearLikeItem extends ExtendedSwordItem {
+public class ExtendedSpearLikeItem extends ASExtendedSwordItem {
     public ExtendedSpearLikeItem(Tier pTier,
                                  AttackRange spearRange,
                                  KineticWeapon kineticWeapon,

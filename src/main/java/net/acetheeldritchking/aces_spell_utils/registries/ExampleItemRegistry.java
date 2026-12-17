@@ -1,7 +1,6 @@
 package net.acetheeldritchking.aces_spell_utils.registries;
 
 import io.redspace.ironsspellbooks.item.curios.CurioBaseItem;
-import io.redspace.ironsspellbooks.util.ItemPropertiesHelper;
 import net.acetheeldritchking.aces_spell_utils.AcesSpellUtils;
 import net.acetheeldritchking.aces_spell_utils.items.example.items.armor.ExampleWarlockArmorItem;
 import net.acetheeldritchking.aces_spell_utils.items.example.items.curios.ExampleImbueCurioItem;
@@ -18,9 +17,6 @@ import net.acetheeldritchking.aces_spell_utils.items.example.items.misc.ExampleR
 import net.acetheeldritchking.aces_spell_utils.items.example.items.misc.ExampleRoarRingItem;
 import net.acetheeldritchking.aces_spell_utils.items.example.items.misc.ExampleTrailItem;
 import net.acetheeldritchking.aces_spell_utils.items.example.items.staves.ExampleImbueStaffItem;
-import net.acetheeldritchking.aces_spell_utils.items.example.items.weapons.ExampleAPMagicSwordItem;
-import net.acetheeldritchking.aces_spell_utils.items.example.items.weapons.ExampleAPSwordItem;
-import net.acetheeldritchking.aces_spell_utils.items.example.items.weapons.ExampleGunItem;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
@@ -51,17 +47,14 @@ public class ExampleItemRegistry {
     // Example Passive Ability Spellbook
     public static final DeferredHolder<Item, Item> EXAMPLE_PASSIVE_ABILITY_SPELLBOOK = ITEMS.register("example_passive_ability_spellbook", ExamplePassiveAbilitySpellbook::new);
 
-    // Example Passive Ability Unique Spellbook
-    public static final DeferredHolder<Item, Item> EXAMPLE_PASSIVE_UNIQUE_ABILITY_SPELLBOOK = ITEMS.register("example_unqiue_ability_spellbook", ExamplePassiveAbilityUniqueSpellbook::new);
-
     // Example Magic Gun
-    public static final DeferredHolder<Item, Item> EXAMPLE_GUN = ITEMS.register("example_gun", ExampleGunItem::new);
+    //public static final DeferredHolder<Item, Item> EXAMPLE_GUN = ITEMS.register("example_gun", ExampleGunItem::new);
 
     // Example A&P Sword
-    public static final DeferredHolder<Item, Item> EXAMPLE_AP_SWORD = ITEMS.register("example_ap_sword", ExampleAPSwordItem::new);
+    //public static final DeferredHolder<Item, Item> EXAMPLE_AP_SWORD = ITEMS.register("example_ap_sword", ExampleAPSwordItem::new);
 
     // Example A&P Magic Sword
-    public static final DeferredHolder<Item, Item> EXAMPLE_AP_MAGIC_SWORD = ITEMS.register("example_ap_magic_sword", ExampleAPMagicSwordItem::new);
+    //public static final DeferredHolder<Item, Item> EXAMPLE_AP_MAGIC_SWORD = ITEMS.register("example_ap_magic_sword", ExampleAPMagicSwordItem::new);
 
     // Example Loot Bag Item
     public static final DeferredHolder<Item, Item> EXAMPLE_LOOT_BAG = ITEMS.register("example_loot_bag", ExampleLootBagItem::new);

@@ -13,7 +13,7 @@ public class ASDamageTypes {
     }
 
     // Ritual
-    public static final ResourceKey<DamageType> RITUAL_MAGIC = register("ritual_magic");
-    public static final ResourceKey<DamageType> HYDRO_MAGIC = register("hydro_magic");
+    public static final ResourceKey<DamageType> OCCULT_MAGIC = register("occult_magic");
+    public static final ResourceKey<DamageType> AQUA_MAGIC = register("aqua_magic");
     public static final ResourceKey<DamageType> TECHNOMANCY_MAGIC = register("technomancy_magic");
 }

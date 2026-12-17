@@ -32,11 +32,8 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 public abstract class UniqueAbstractSpellCastingMob extends AbstractSpellCastingMob implements GeoEntity {
     private static final EntityDataAccessor<Boolean> DATA_CANCEL_CAST = SynchedEntityData.defineId(UniqueAbstractSpellCastingMob.class, EntityDataSerializers.BOOLEAN);
     private SkillcastingData castingSpell;
-    protected AbstractSpell lastCastSpellType = SpellRegistry.none();
-    protected AbstractSpell instantCastSpellType = SpellRegistry.none();
     protected boolean cancelCastAnimation = false;
     protected boolean animatingLegs = false;
-    private final MagicData playerMagicData = new MagicData(true);
     private boolean recreateSpell;
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
@@ -62,86 +59,9 @@ public abstract class UniqueAbstractSpellCastingMob extends AbstractSpellCasting
         };
     }
 
-    public MagicData getMagicData() {
-        return this.playerMagicData;
-    }
-
-    public void onSyncedDataUpdated(EntityDataAccessor<?> pKey) {
-        super.onSyncedDataUpdated(pKey);
-        if (this.level().isClientSide) {
-            if (pKey.id() == DATA_CANCEL_CAST.id()) {
-                IronsSpellbooks.LOGGER.debug("ASCM.onSyncedDataUpdated.1 this.isCasting:{}, playerMagicData.isCasting:{} isClient:{}", new Object[]{this.isCasting(), this.playerMagicData == null ? "null" : this.playerMagicData.isCasting(), this.level().isClientSide()});
-                this.cancelCast();
-            }
-
-        }
-    }
-
-    public void cancelCast() {
-        if (this.isCasting()) {
-            if (this.level().isClientSide) {
-                this.cancelCastAnimation = true;
-            } else {
-                this.entityData.set(DATA_CANCEL_CAST, !(Boolean)this.entityData.get(DATA_CANCEL_CAST));
-            }
-
-            this.castComplete();
-        }
-
-    }
-
-    public void castComplete() {
-        if (!this.level().isClientSide) {
-            if (this.castingSpell != null) {
-                this.castingSpell.getSpell().onServerCastComplete(this.level(), this.castingSpell.getLevel(), this, this.playerMagicData, false);
-            }
-        } else {
-            this.playerMagicData.resetCastingState();
-        }
-
-        this.castingSpell = null;
-    }
-
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
-    }
-
-    public void initiateCastSpell(AbstractSpell spell, int spellLevel) {
-        IronsSpellbooks.LOGGER.debug("ASCM.initiateCastSpell: spellType:{} spellLevel:{}, isClient:{}", new Object[]{spell.getSpellId(), spellLevel, this.level().isClientSide});
-        if (spell == SpellRegistry.none()) {
-            this.castingSpell = null;
-        } else {
-            if (this.level().isClientSide) {
-                this.cancelCastAnimation = false;
-            }
-
-            this.castingSpell = new SpellData(spell, spellLevel);
-            if (this.getTarget() != null) {
-                this.forceLookAtTarget(this.getTarget());
-            }
-
-            if (!this.level().isClientSide && !this.castingSpell.getSpell().checkPreCastConditions(this.level(), spellLevel, this, this.playerMagicData)) {
-                IronsSpellbooks.LOGGER.debug("ASCM.precastfailed: spellType:{} spellLevel:{}, isClient:{}", new Object[]{spell.getSpellId(), spellLevel, this.level().isClientSide});
-                this.castingSpell = null;
-            } else {
-                if (spell != SpellRegistry.TELEPORT_SPELL.get() && spell != SpellRegistry.FROST_STEP_SPELL.get()) {
-                    if (spell == SpellRegistry.BLOOD_STEP_SPELL.get()) {
-                        this.setTeleportLocationBehindTarget(3);
-                    } else if (spell == SpellRegistry.BURNING_DASH_SPELL.get()) {
-                        this.setBurningDashDirectionData();
-                    }
-                } else {
-                    this.setTeleportLocationBehindTarget(10);
-                }
-
-                this.playerMagicData.initiateCast(this.castingSpell.getSpell(), this.castingSpell.getLevel(), this.castingSpell.getSpell().getEffectiveCastTime(this.castingSpell.getLevel(), this), CastSource.MOB, SpellSelectionManager.MAINHAND);
-                if (!this.level().isClientSide) {
-                    this.castingSpell.getSpell().onServerPreCast(this.level(), this.castingSpell.getLevel(), this, this.playerMagicData);
-                }
-
-            }
-        }
     }
 
     public boolean isCasting() {
@@ -165,21 +85,21 @@ public abstract class UniqueAbstractSpellCastingMob extends AbstractSpellCasting
     // Geckolib & Animations
     protected final RawAnimation idle = RawAnimation.begin().thenLoop("idle");
     protected final RawAnimation walking = RawAnimation.begin().thenLoop("walking");
-    protected final RawAnimation instantCast = RawAnimation.begin().thenPlay("instant_cast");
-    protected final RawAnimation longCast = RawAnimation.begin().thenPlay("long_cast");
-    protected final RawAnimation continuousCast = RawAnimation.begin().thenLoop("continuous_cast");
-    protected final RawAnimation slashCast = RawAnimation.begin().thenPlay("slash_cast");
-    protected final RawAnimation stompCast = RawAnimation.begin().thenPlay("stomp_cast");
+    public final RawAnimation instantCast = RawAnimation.begin().thenPlay("instant_cast");
+    public final RawAnimation longCast = RawAnimation.begin().thenPlay("long_cast");
+    public final RawAnimation continuousCast = RawAnimation.begin().thenLoop("continuous_cast");
+    public final RawAnimation slashCast = RawAnimation.begin().thenPlay("slash_cast");
+    public final RawAnimation stompCast = RawAnimation.begin().thenPlay("stomp_cast");
 
-    protected final AnimationController instantCastAnimationController = new AnimationController<>(this, "instant_cast_controller", 0, this::instantCastPredicate);
-    protected final AnimationController longCastAnimationController = new AnimationController<>(this, "long_cast_controller", 0, this::longCastPredicate);
-    protected final AnimationController contCastAnimationController = new AnimationController<>(this, "continuous_cast_controller", 0, this::continuousCastPredicate);
+    //protected final AnimationController instantCastAnimationController = new AnimationController<>(this, "instant_cast_controller", 0, this::instantCastPredicate);
+    //protected final AnimationController longCastAnimationController = new AnimationController<>(this, "long_cast_controller", 0, this::longCastPredicate);
+    //protected final AnimationController contCastAnimationController = new AnimationController<>(this, "continuous_cast_controller", 0, this::continuousCastPredicate);
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(instantCastAnimationController);
-        controllers.add(longCastAnimationController);
-        controllers.add(contCastAnimationController);
+        //controllers.add(instantCastAnimationController);
+        //controllers.add(longCastAnimationController);
+        //controllers.add(contCastAnimationController);
         controllers.add(new AnimationController(this, "idle", 0, this::predicate));
     }
 
@@ -203,115 +123,6 @@ public abstract class UniqueAbstractSpellCastingMob extends AbstractSpellCasting
         return PlayState.STOP;
     }
 
-    protected PlayState instantCastPredicate(AnimationState event)
-    {
-        if (cancelCastAnimation)
-        {
-            return PlayState.STOP;
-        }
-
-        var controller = event.getController();
-        if (instantCastSpellType != SpellRegistry.none() &&
-                controller.getAnimationState() == AnimationController.State.STOPPED)
-        {
-            setStartAnimationFromSpell(controller, instantCastSpellType);
-            instantCastSpellType = SpellRegistry.none();
-        }
-
-        return PlayState.CONTINUE;
-    }
-
-    protected PlayState longCastPredicate(AnimationState event)
-    {
-        var controller = event.getController();
-
-        // Get current casting spell
-        AbstractSpell castingSpell = null;
-        if (isCasting())
-        {
-            MagicData magicData = this.getMagicData();
-            SpellData spellData = magicData.getCastingSpell();
-            if (spellData != null)
-            {
-                castingSpell = spellData.getSpell();
-            }
-        }
-
-        // Stop conditions
-        if (cancelCastAnimation ||
-                (controller.getAnimationState() == AnimationController.State.STOPPED
-                        && !(isCasting() && castingSpell != null
-                        && castingSpell.getCastType() == CastType.LONG)))
-        {
-            return PlayState.STOP;
-        }
-
-        // Start animation if casting and controller stopped
-        if (isCasting() && controller.getAnimationState() == AnimationController.State.STOPPED)
-        {
-            if (castingSpell != null)
-            {
-                setStartAnimationFromSpell(controller, castingSpell);
-            }
-        }
-
-        // Play finish animation if just finished a long cast
-        else if (!isCasting() && lastCastSpellType.getCastType() == CastType.LONG)
-        {
-            setFinishAnimationFromSpell(controller, lastCastSpellType);
-        }
-
-        return PlayState.CONTINUE;
-    }
-
-    protected PlayState continuousCastPredicate(AnimationState event)
-    {
-        if (cancelCastAnimation)
-        {
-            return PlayState.STOP;
-        }
-
-        var controller = event.getController();
-
-        // Get current casting spell
-        AbstractSpell castingSpell = null;
-        if (isCasting())
-        {
-            MagicData magicData = this.getMagicData();
-            SpellData spellData = magicData.getCastingSpell();
-            if (spellData != null)
-            {
-                castingSpell = spellData.getSpell();
-            }
-        }
-
-        // Start continuous cast animation if needed
-        if (isCasting() && castingSpell != null
-                && controller.getAnimationState() == AnimationController.State.STOPPED)
-        {
-            if (castingSpell.getCastType() == CastType.CONTINUOUS)
-            {
-                setStartAnimationFromSpell(controller, castingSpell);
-            }
-            return PlayState.CONTINUE;
-        }
-
-        // Continue or stop based on casting state
-        if (isCasting())
-        {
-            return PlayState.CONTINUE;
-        } else
-        {
-            return PlayState.STOP;
-        }
-    }
-
-    protected void setFinishAnimationFromSpell(AnimationController controller, AbstractSpell spell)
-    {
-        controller.forceAnimationReset();
-        lastCastSpellType = SpellRegistry.none();
-    }
-
     protected void setStartAnimationFromSpell(AnimationController controller, AbstractSpell spell) {
         controller.forceAnimationReset();
 
@@ -331,7 +142,6 @@ public abstract class UniqueAbstractSpellCastingMob extends AbstractSpellCasting
         {
             controller.setAnimation(instantCast);
         }
-        lastCastSpellType = spell;
         cancelCastAnimation = false;
         animatingLegs = false;
     }
@@ -339,9 +149,10 @@ public abstract class UniqueAbstractSpellCastingMob extends AbstractSpellCasting
     @Override
     public boolean isAnimating() {
         return isCasting()
-                || (longCastAnimationController.getAnimationState() != AnimationController.State.STOPPED)
-                || (instantCastAnimationController.getAnimationState() != AnimationController.State.STOPPED)
-                || (contCastAnimationController.getAnimationState() != AnimationController.State.STOPPED);
+                //|| (longCastAnimationController.getAnimationState() != AnimationController.State.STOPPED)
+                //|| (instantCastAnimationController.getAnimationState() != AnimationController.State.STOPPED)
+                //|| (contCastAnimationController.getAnimationState() != AnimationController.State.STOPPED)
+                ;
     }
 
     @Override

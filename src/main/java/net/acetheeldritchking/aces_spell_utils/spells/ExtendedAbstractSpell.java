@@ -1,7 +1,8 @@
 package net.acetheeldritchking.aces_spell_utils.spells;
 
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
-import io.redspace.ironsspellbooks.api.util.AnimationHolder;
+import io.redspace.skillcasting.animation.AnimationHolder;
+import io.redspace.skillcasting.data.CastContext;
 import net.acetheeldritchking.aces_spell_utils.utils.ASUtils;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementProgress;
@@ -58,7 +59,7 @@ public abstract class ExtendedAbstractSpell extends AbstractSpell {
     }*/
 
     @Override
-    public AnimationHolder getCastStartAnimation() {
+    public AnimationHolder provideCastStartAnimation(CastContext castContext) {
         if (hasRandomStartAnim())
         {
             Random random = new Random();
@@ -66,12 +67,12 @@ public abstract class ExtendedAbstractSpell extends AbstractSpell {
             return randomAnim;
         } else
         {
-            return super.getCastStartAnimation();
+            return super.provideCastStartAnimation(castContext);
         }
     }
 
     @Override
-    public AnimationHolder getCastFinishAnimation() {
+    public AnimationHolder provideCastFinishAnimation(CastContext castContext) {
         if (hasRandomEndAnim())
         {
             Random random = new Random();
@@ -79,7 +80,7 @@ public abstract class ExtendedAbstractSpell extends AbstractSpell {
             return randomAnim;
         } else
         {
-            return super.getCastFinishAnimation();
+            return super.provideCastFinishAnimation(castContext);
         }
     }
 }

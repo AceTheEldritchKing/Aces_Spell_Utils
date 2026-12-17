@@ -2,6 +2,8 @@ package net.acetheeldritchking.aces_spell_utils.utils;
 
 import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
+import io.redspace.skillcasting.data.AbstractSkill;
+import io.redspace.skillcasting.registry.SkillcastingRegistries;
 import net.acetheeldritchking.aces_spell_utils.AcesSpellUtils;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -15,17 +17,17 @@ public class ASTags {
      * Item Tags
      */
     // Ritual School Focus
-    public static final TagKey<Item> RITUAL_FOCUS = ItemTags.create(ResourceLocation.parse(ResourceLocation.fromNamespaceAndPath(AcesSpellUtils.MOD_ID, "ritual_focus").toString()));
-    public static final TagKey<Item> HYDRO_FOCUS = ItemTags.create(ResourceLocation.parse(ResourceLocation.fromNamespaceAndPath(AcesSpellUtils.MOD_ID, "hydro_focus").toString()));
+    public static final TagKey<Item> OCCULT_FOCUS = ItemTags.create(ResourceLocation.parse(ResourceLocation.fromNamespaceAndPath(AcesSpellUtils.MOD_ID, "occult_focus").toString()));
+    public static final TagKey<Item> AQUA_FOCUS = ItemTags.create(ResourceLocation.parse(ResourceLocation.fromNamespaceAndPath(AcesSpellUtils.MOD_ID, "aqua_focus").toString()));
     public static final TagKey<Item> TECHNOMANCY_FOCUS = ItemTags.create(ResourceLocation.parse(ResourceLocation.fromNamespaceAndPath(AcesSpellUtils.MOD_ID, "technomancy_focus").toString()));
 
     // For item unification if addons choose to make their own runes & upgrade orbs
-    public static final TagKey<Item> RITUAL_RUNE = ItemTags.create(ResourceLocation.parse(ResourceLocation.fromNamespaceAndPath(AcesSpellUtils.MOD_ID, "ritual_runes").toString()));
-    public static final TagKey<Item> HYDRO_RUNE = ItemTags.create(ResourceLocation.parse(ResourceLocation.fromNamespaceAndPath(AcesSpellUtils.MOD_ID, "hydro_runes").toString()));
+    public static final TagKey<Item> RITUAL_RUNE = ItemTags.create(ResourceLocation.parse(ResourceLocation.fromNamespaceAndPath(AcesSpellUtils.MOD_ID, "occult_runes").toString()));
+    public static final TagKey<Item> HYDRO_RUNE = ItemTags.create(ResourceLocation.parse(ResourceLocation.fromNamespaceAndPath(AcesSpellUtils.MOD_ID, "aqua_runes").toString()));
     public static final TagKey<Item> TECHNOMANCY_RUNE = ItemTags.create(ResourceLocation.parse(ResourceLocation.fromNamespaceAndPath(AcesSpellUtils.MOD_ID, "technomancy_runes").toString()));
 
-    public static final TagKey<Item> RITUAL_UPGRADE_ORB = ItemTags.create(ResourceLocation.parse(ResourceLocation.fromNamespaceAndPath(AcesSpellUtils.MOD_ID, "ritual_upgrade_orbs").toString()));
-    public static final TagKey<Item> HYDRO_UPGRADE_ORB = ItemTags.create(ResourceLocation.parse(ResourceLocation.fromNamespaceAndPath(AcesSpellUtils.MOD_ID, "hydro_upgrade_orbs").toString()));
+    public static final TagKey<Item> RITUAL_UPGRADE_ORB = ItemTags.create(ResourceLocation.parse(ResourceLocation.fromNamespaceAndPath(AcesSpellUtils.MOD_ID, "occult_upgrade_orbs").toString()));
+    public static final TagKey<Item> HYDRO_UPGRADE_ORB = ItemTags.create(ResourceLocation.parse(ResourceLocation.fromNamespaceAndPath(AcesSpellUtils.MOD_ID, "aqua_upgrade_orbs").toString()));
     public static final TagKey<Item> TECHNOMANCY_UPGRADE_ORB = ItemTags.create(ResourceLocation.parse(ResourceLocation.fromNamespaceAndPath(AcesSpellUtils.MOD_ID, "technomancy_upgrade_orbs").toString()));
 
     /***
@@ -41,13 +43,13 @@ public class ASTags {
     public static final TagKey<EntityType<?>> MANA_REND_WHITELIST = TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(AcesSpellUtils.MOD_ID, "mana_rend_whitelist"));
 
     /***
-     * Spell Tags
+     * Skill Tags - changed from Spell Tags
      */
-    public static TagKey<AbstractSpell> STOMP_LIKE_SPELL = createSpellTag(AcesSpellUtils.id("stomp_like_spell"));
-    public static TagKey<AbstractSpell> SLASH_LIKE_SPELL = createSpellTag(AcesSpellUtils.id("slash_like_spell"));
+    public static TagKey<AbstractSkill> STOMP_LIKE_SPELL = createSpellTag(AcesSpellUtils.id("stomp_like_spell"));
+    public static TagKey<AbstractSkill> SLASH_LIKE_SPELL = createSpellTag(AcesSpellUtils.id("slash_like_spell"));
 
-    public static TagKey<AbstractSpell> createSpellTag(ResourceLocation tag)
+    public static TagKey<AbstractSkill> createSpellTag(ResourceLocation tag)
     {
-        return new TagKey<AbstractSpell>(SpellRegistry.SPELL_REGISTRY_KEY, tag);
+        return new TagKey<AbstractSkill>(SkillcastingRegistries.SKILL_REGISTRY_KEY, tag);
     }
 }
