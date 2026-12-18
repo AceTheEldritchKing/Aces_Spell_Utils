@@ -6,8 +6,13 @@ import io.redspace.ironsspellbooks.api.spells.SpellDamageSource;
 import io.redspace.ironsspellbooks.capabilities.magic.MagicManager;
 import io.redspace.ironsspellbooks.entity.spells.AbstractMagicProjectile;
 import io.redspace.ironsspellbooks.network.SyncManaPacket;
+import io.redspace.skillcasting.api.event.SkillCastEvent;
+import io.redspace.skillcasting.data.SkillcastingData;
+import io.redspace.skillcasting.data.cast.CastType;
+import io.redspace.skillcasting.data.cast.EntityCasterRef;
 import net.acetheeldritchking.aces_spell_utils.AcesSpellUtils;
 import net.acetheeldritchking.aces_spell_utils.entity.mobs.IKeepInventoryEntity;
+import net.acetheeldritchking.aces_spell_utils.entity.mobs.UniqueAbstractSpellCastingMob;
 import net.acetheeldritchking.aces_spell_utils.registries.ASAttributeRegistry;
 import net.acetheeldritchking.aces_spell_utils.registries.ASAttachmentRegistry;
 import net.acetheeldritchking.aces_spell_utils.utils.ASTags;
@@ -44,91 +49,23 @@ import top.theillusivec4.curios.api.type.capability.ICurio;
 public class AcesSpellUtilsServerEvents {
 
     /**
-     * MAGIC GUN
+     * ABSTRACT SKILL CASTING MOB
      * Code for Magic Gun functionality <p>
      * Casts spell on Magic Gun use
      */
     /*@SubscribeEvent
-    public static void onUseItem(PlayerInteractEvent.RightClickItem event)
+    public static void abstractSpellCastingMobSkillCastEvent(SkillCastEvent event)
     {
-        var player = event.getEntity();
-        var level = player.level();
-        var hand = event.getHand();
-        ItemStack itemStack = player.getItemInHand(hand);
-        ItemStack mainHand = player.getMainHandItem();
+        var castContext = event.getCastContext();
+        var entityRef = castContext.caster();
+        var skill = event.getSkill();
 
-        if (itemStack.getItem() instanceof MagicGunItem gunItem && !gunItem.isHeavyGun())
+        if (entityRef instanceof EntityCasterRef ref && ref.entity() instanceof UniqueAbstractSpellCastingMob mob)
         {
-            SpellSelectionManager spellSelectionManager = new SpellSelectionManager(player);
-            SpellSelectionManager.SelectionOption selectionOption = spellSelectionManager.getSelection();
-            if (selectionOption == null || selectionOption.spellData.equals(SpellData.EMPTY))
+            if (skill.value().getCastType() == CastType.INSTANT)
             {
-                return;
+                //
             }
-            SpellData spellData = selectionOption.spellData;
-            int spellLevel = spellData.getSpell().getLevelFor(spellData.getLevel(), player);
-
-            if (level.isClientSide())
-            {
-                if (ClientMagicData.isCasting())
-                {
-                    event.setCancellationResult(InteractionResult.CONSUME);
-                } else if (ClientMagicData.getPlayerMana() < spellData.getSpell().getManaCost(spellLevel)
-                        || ClientMagicData.getCooldowns().isOnCooldown(spellData.getSpell())
-                        || !ClientMagicData.getSyncedSpellData(player).isSpellLearned(spellData.getSpell()))
-                {
-                    return;
-                } else
-                {
-                    event.setCancellationResult(InteractionResult.CONSUME);
-                }
-            }
-
-            var castingSlot = hand.ordinal() == 0 ? SpellSelectionManager.MAINHAND: SpellSelectionManager.OFFHAND;
-
-            if (spellData.getSpell().attemptInitiateCast(itemStack, spellLevel, level, player, selectionOption.getCastSource(), true, castingSlot))
-            {
-                event.setCancellationResult(InteractionResult.CONSUME);
-            } else
-            {
-                event.setCancellationResult(InteractionResult.FAIL);
-            }
-            event.setCanceled(true);
-        } else if (itemStack.getItem() instanceof MagicGunItem gunItem && (hand.equals(InteractionHand.MAIN_HAND) && gunItem.isHeavyGun()))
-        {
-            SpellSelectionManager spellSelectionManager = new SpellSelectionManager(player);
-            SpellSelectionManager.SelectionOption selectionOption = spellSelectionManager.getSelection();
-            if (selectionOption == null || selectionOption.spellData.equals(SpellData.EMPTY))
-            {
-                return;
-            }
-            SpellData spellData = selectionOption.spellData;
-            int spellLevel = spellData.getSpell().getLevelFor(spellData.getLevel(), player);
-
-            if (level.isClientSide())
-            {
-                if (ClientMagicData.isCasting())
-                {
-                    event.setCancellationResult(InteractionResult.CONSUME);
-                } else if (ClientMagicData.getPlayerMana() < spellData.getSpell().getManaCost(spellLevel)
-                        || ClientMagicData.getCooldowns().isOnCooldown(spellData.getSpell())
-                        || !ClientMagicData.getSyncedSpellData(player).isSpellLearned(spellData.getSpell()))
-                {
-                    return;
-                } else
-                {
-                    event.setCancellationResult(InteractionResult.CONSUME);
-                }
-            }
-
-            if (spellData.getSpell().attemptInitiateCast(itemStack, spellLevel, level, player, selectionOption.getCastSource(), true, SpellSelectionManager.MAINHAND))
-            {
-                event.setCancellationResult(InteractionResult.CONSUME);
-            } else
-            {
-                event.setCancellationResult(InteractionResult.FAIL);
-            }
-            event.setCanceled(true);
         }
     }*/
 

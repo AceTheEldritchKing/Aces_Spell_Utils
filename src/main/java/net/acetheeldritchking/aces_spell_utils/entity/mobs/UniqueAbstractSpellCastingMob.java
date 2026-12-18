@@ -6,6 +6,8 @@ import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
 import io.redspace.ironsspellbooks.entity.mobs.abstract_spell_casting_mob.AbstractSpellCastingMob;
 import io.redspace.ironsspellbooks.spells.fire.BurningDashSpell;
+import io.redspace.skillcasting.animation.AnimationHolder;
+import io.redspace.skillcasting.data.AbstractSkill;
 import io.redspace.skillcasting.data.SkillcastingData;
 import io.redspace.skillcasting.data.cast.CastType;
 import net.acetheeldritchking.aces_spell_utils.AcesSpellUtils;
@@ -31,10 +33,9 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 // TO DO: Make tags for stomp spells and slash spells to have their own casting animation
 public abstract class UniqueAbstractSpellCastingMob extends AbstractSpellCastingMob implements GeoEntity {
     private static final EntityDataAccessor<Boolean> DATA_CANCEL_CAST = SynchedEntityData.defineId(UniqueAbstractSpellCastingMob.class, EntityDataSerializers.BOOLEAN);
-    private SkillcastingData castingSpell;
+
     protected boolean cancelCastAnimation = false;
     protected boolean animatingLegs = false;
-    private boolean recreateSpell;
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
     public UniqueAbstractSpellCastingMob(EntityType<? extends PathfinderMob> pEntityType, Level pLevel) {
@@ -64,8 +65,14 @@ public abstract class UniqueAbstractSpellCastingMob extends AbstractSpellCasting
         super.customServerAiStep();
     }
 
+    @Override
     public boolean isCasting() {
         return SkillcastingData.get(this).isCasting();
+    }
+
+    @Override
+    public void playCastingAnimation(AnimationHolder animation, float speed) {
+        return; // Disable existing anims, we provide our own
     }
 
     private void forceLookAtTarget(LivingEntity target) {
@@ -94,12 +101,13 @@ public abstract class UniqueAbstractSpellCastingMob extends AbstractSpellCasting
     //protected final AnimationController instantCastAnimationController = new AnimationController<>(this, "instant_cast_controller", 0, this::instantCastPredicate);
     //protected final AnimationController longCastAnimationController = new AnimationController<>(this, "long_cast_controller", 0, this::longCastPredicate);
     //protected final AnimationController contCastAnimationController = new AnimationController<>(this, "continuous_cast_controller", 0, this::continuousCastPredicate);
+    protected final AnimationController castAnimController = new AnimationController<>(this, "cast_controller", 0, this::castingPredicate);
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         //controllers.add(instantCastAnimationController);
         //controllers.add(longCastAnimationController);
-        //controllers.add(contCastAnimationController);
+        controllers.add(castAnimController);
         controllers.add(new AnimationController(this, "idle", 0, this::predicate));
     }
 
@@ -123,7 +131,24 @@ public abstract class UniqueAbstractSpellCastingMob extends AbstractSpellCasting
         return PlayState.STOP;
     }
 
-    protected void setStartAnimationFromSpell(AnimationController controller, AbstractSpell spell) {
+    protected PlayState castingPredicate(AnimationState event)
+    {
+        if (isAnimating())
+        {
+            return PlayState.STOP;
+        }
+
+        var data = SkillcastingData.get(this);
+        var controller = event.getController();
+        if (data.isCasting() && data.getActiveSkill() != null)
+        {
+            setStartAnimationFromSpell(controller, data.getActiveSkill());
+        }
+
+        return PlayState.CONTINUE;
+    }
+
+    protected void setStartAnimationFromSpell(AnimationController controller, AbstractSkill spell) {
         controller.forceAnimationReset();
 
         if (spell.getCastType() == CastType.CONTINUOUS)
@@ -142,6 +167,7 @@ public abstract class UniqueAbstractSpellCastingMob extends AbstractSpellCasting
         {
             controller.setAnimation(instantCast);
         }
+
         cancelCastAnimation = false;
         animatingLegs = false;
     }
@@ -151,7 +177,7 @@ public abstract class UniqueAbstractSpellCastingMob extends AbstractSpellCasting
         return isCasting()
                 //|| (longCastAnimationController.getAnimationState() != AnimationController.State.STOPPED)
                 //|| (instantCastAnimationController.getAnimationState() != AnimationController.State.STOPPED)
-                //|| (contCastAnimationController.getAnimationState() != AnimationController.State.STOPPED)
+                || (castAnimController.getAnimationState() != AnimationController.State.STOPPED)
                 ;
     }
 

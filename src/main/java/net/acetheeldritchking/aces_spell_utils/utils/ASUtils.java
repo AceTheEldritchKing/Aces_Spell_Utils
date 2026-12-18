@@ -4,6 +4,7 @@ import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
 import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
 import io.redspace.ironsspellbooks.capabilities.magic.MagicManager;
+import io.redspace.skillcasting.data.AbstractSkill;
 import io.redspace.skillcasting.data.CastContext;
 import io.redspace.skillcasting.data.cast.CastType;
 import io.redspace.skillcasting.registry.SkillcastingRegistries;
@@ -75,9 +76,9 @@ public class ASUtils {
     }
 
     // Get spells from a tag
-    public static List<AbstractSpell> getSpellsFromTag(TagKey<AbstractSpell> tag)
+    public static List<AbstractSkill> getSpellsFromTag(TagKey<AbstractSkill> tag)
     {
-        var list = new ArrayList<AbstractSpell>();
+        var list = new ArrayList<AbstractSkill>();
 
         for (var spell : SpellRegistry.getEnabledSpells())
         {

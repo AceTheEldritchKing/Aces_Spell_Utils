@@ -3,13 +3,15 @@ package net.acetheeldritchking.aces_spell_utils.spells.examples;
 import io.redspace.ironsspellbooks.api.config.DefaultConfig;
 import io.redspace.ironsspellbooks.api.magic.MagicData;
 import io.redspace.ironsspellbooks.api.registry.SchoolRegistry;
-import io.redspace.ironsspellbooks.api.spells.CastSource;
-import io.redspace.ironsspellbooks.api.spells.CastType;
 import io.redspace.ironsspellbooks.api.spells.SpellRarity;
-import io.redspace.ironsspellbooks.capabilities.magic.SummonedEntitiesCastData;
+import io.redspace.ironsspellbooks.api.spells.SpellcastingComponentTypes;
 import io.redspace.ironsspellbooks.entity.mobs.SummonedSkeleton;
+import io.redspace.skillcasting.data.CastContext;
+import io.redspace.skillcasting.data.cast.CastType;
+import io.redspace.skillcasting.data.cast.PositionAnchor;
 import net.acetheeldritchking.aces_spell_utils.AcesSpellUtils;
 import net.acetheeldritchking.aces_spell_utils.spells.AbstractSummonSpell;
+import net.acetheeldritchking.aces_spell_utils.utils.AcesSpellUtilsConfig;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
@@ -38,6 +40,51 @@ public class ExampleSummonSpell extends AbstractSummonSpell {
     }
 
     @Override
+    public DefaultConfig getDefaultConfig() {
+        return defaultConfig;
+    }
+
+    @Override
+    public CastType getCastType() {
+        return CastType.LONG;
+    }
+
+    @Override
+    public boolean isEnabled() {
+        return AcesSpellUtilsConfig.devMode;
+    }
+
+    @Override
+    protected int summonDurationTicks() {
+        return 20*6;
+    }
+
+    @Override
+    protected int summonCount(CastContext castContext) {
+        return castContext.getSkillLevel() + 2;
+    }
+
+    @Override
+    protected void onSummoningCast(Level level, CastContext castContext) {
+        if (castContext.entityOwner() == null)
+        {
+            return;
+        }
+
+        int count = castContext.getOrDefault(SpellcastingComponentTypes.SUMMON_COUNT, 0);
+
+        for (int i = 0; i < count; i++)
+        {
+            Vec3 castOrigin = castContext.position(PositionAnchor.CENTER);
+
+            double randomNearbyX = castOrigin.x + castContext.entityOwner().getRandom().nextGaussian() * 3;
+            double randomNearbyZ = castOrigin.z + castContext.entityOwner().getRandom().nextGaussian() * 3;
+
+            spawnHelper(randomNearbyX, castOrigin.y, randomNearbyZ, castContext, level, summonDurationTicks(), () -> new SummonedSkeleton(level, true));
+        }
+    }
+
+    /*@Override
     public ResourceLocation getSpellResource() {
         return spellId;
     }
@@ -66,5 +113,5 @@ public class ExampleSummonSpell extends AbstractSummonSpell {
         }
 
         return summonTimer;
-    }
+    }*/
 }

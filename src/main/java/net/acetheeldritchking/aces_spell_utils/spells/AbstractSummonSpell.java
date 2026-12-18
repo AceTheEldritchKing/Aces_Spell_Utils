@@ -28,12 +28,12 @@ public abstract class AbstractSummonSpell extends ExtendedAbstractSpell {
     }
 
     // Override this for summon count
-    protected abstract int summonCount();
+    protected abstract int summonCount(CastContext castContext);
 
     @Override
     public void buildContextComponents(CastContext castContext) {
         super.buildContextComponents(castContext);
-        castContext.set(SpellcastingComponentTypes.SUMMON_COUNT, summonCount());
+        castContext.set(SpellcastingComponentTypes.SUMMON_COUNT, summonCount(castContext));
     }
 
     @Override
@@ -46,7 +46,7 @@ public abstract class AbstractSummonSpell extends ExtendedAbstractSpell {
         onSummoningCast(level, castContext);
     }
 
-    protected abstract int onSummoningCast(Level level, CastContext castContext);
+    protected abstract void onSummoningCast(Level level, CastContext castContext);
 
     protected <K extends Mob> void spawnHelper(double x, double y, double z, CastContext castContext, Level level, int summonTimer, Supplier<K> entitySupplier) {
         K entity = entitySupplier.get();
