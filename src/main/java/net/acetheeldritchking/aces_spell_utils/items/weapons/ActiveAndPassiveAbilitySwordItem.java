@@ -1,6 +1,9 @@
 package net.acetheeldritchking.aces_spell_utils.items.weapons;
 
-import io.redspace.ironsspellbooks.api.util.Utils;
+import io.redspace.ironsspellbooks.item.spell_containers.ImbuedContainer;
+import io.redspace.ironsspellbooks.registries.ComponentRegistry;
+import io.redspace.ironsspellbooks.util.Utils;
+import io.redspace.skillcasting.data.skill.SkillData;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -13,6 +16,24 @@ import java.util.List;
 public class ActiveAndPassiveAbilitySwordItem extends ASExtendedSwordItem {
     public ActiveAndPassiveAbilitySwordItem(Tier pTier, Properties pProperties) {
         super(pTier, pProperties);
+    }
+
+    // For Preset Imbues
+    public ActiveAndPassiveAbilitySwordItem(Tier pTier, Properties properties, SkillData... skills) {
+        super(pTier, properties
+                .component(
+                        ComponentRegistry.IMBUED_SPELL_CONTAINER,
+                        ImbuedContainer.create(false, skills))
+        );
+    }
+
+    // Imbueable w/o needing to have a skill attached to it
+    public ActiveAndPassiveAbilitySwordItem(Tier pTier, Properties properties, int slots) {
+        super(pTier, properties
+                .component(
+                        ComponentRegistry.IMBUED_SPELL_CONTAINER,
+                        ImbuedContainer.create(false, slots))
+        );
     }
 
     public int getPassiveCooldownTicks() {

@@ -11,6 +11,22 @@ public class ImbueableStaffItem extends StaffItem {
         super(properties);
     }
 
+    public ImbueableStaffItem(Properties properties, SkillData... skills) {
+        super(properties
+                .component(
+                        ComponentRegistry.IMBUED_SPELL_CONTAINER,
+                        ImbuedContainer.create(false, skills))
+                );
+    }
+
+    public ImbueableStaffItem(Properties properties, int slots) {
+        super(properties
+                .component(
+                        ComponentRegistry.IMBUED_SPELL_CONTAINER,
+                        ImbuedContainer.create(false, slots))
+        );
+    }
+
     // For Preset Imbues
     public static Properties imbued(Properties properties, SkillData... skills) {
         return properties.component(

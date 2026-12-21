@@ -1,38 +1,39 @@
 package net.acetheeldritchking.aces_spell_utils.items.example.items.armor;
 
-import io.redspace.ironsspellbooks.api.spells.IPresetSpellContainer;
-import io.redspace.ironsspellbooks.api.spells.ISpellContainer;
+import io.redspace.ironsspellbooks.item.spell_containers.ImbuedContainer;
 import io.redspace.ironsspellbooks.item.weapons.AttributeContainer;
 import io.redspace.ironsspellbooks.registries.ComponentRegistry;
+import io.redspace.skillcasting.data.skill.SkillData;
 import net.minecraft.core.Holder;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-public class ImbuableExtendedGeoArmorItem extends ExtendedGeoArmorItem implements IPresetSpellContainer {
+public class ImbuableExtendedGeoArmorItem extends ExtendedGeoArmorItem {
     // Just an example if someone wants to use this or make their own imbuable armor class
     public ImbuableExtendedGeoArmorItem(Holder<ArmorMaterial> material, ArmorItem.Type type, Item.Properties properties, AttributeContainer... attributeContainers) {
-        super(material, type, properties, attributeContainers);
+        super(
+                material,
+                type,
+                properties,
+                attributeContainers
+        );
     }
 
-    @Override
-    public void initializeSpellContainer(ItemStack itemStack) {
-        if (itemStack == null)
-        {
-            return;
-        }
+    // For Preset Imbues
+    public static Properties imbued(Properties properties, SkillData... skills) {
+        return properties.component(
+                ComponentRegistry.IMBUED_SPELL_CONTAINER,
+                ImbuedContainer.create(true, skills)
+        );
+    }
 
-        if (itemStack.getItem() instanceof ArmorItem armorItem)
-        {
-            if (armorItem.getType() == ArmorItem.Type.CHESTPLATE)
-            {
-                if (!ISpellContainer.isSpellContainer(itemStack))
-                {
-                    var spellContainer = ISpellContainer.create(1, true, true);
-                    itemStack.set(ComponentRegistry.SPELL_CONTAINER, spellContainer);
-                }
-            }
-        }
+    // Imbueable w/o needing to have a skill attached to it
+    public static Item.Properties imbuable(Item.Properties properties, int slots) {
+        return properties.component(
+                ComponentRegistry.IMBUED_SPELL_CONTAINER,
+                ImbuedContainer.create(true, slots)
+        );
     }
 }

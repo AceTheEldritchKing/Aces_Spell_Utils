@@ -11,7 +11,9 @@ import net.minecraft.world.item.MaceItem;
 
 public class MaceCastingItem extends MaceItem {
     public MaceCastingItem(Properties properties) {
-        super(properties.component(SkillcastingDataComponents.CASTING_IMPLEMENT, Unit.INSTANCE));
+        super(properties
+                .component(SkillcastingDataComponents.CASTING_IMPLEMENT, Unit.INSTANCE)
+        );
     }
 
     @Override

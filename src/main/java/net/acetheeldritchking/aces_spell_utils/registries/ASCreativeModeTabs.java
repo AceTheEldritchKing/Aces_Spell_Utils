@@ -27,8 +27,8 @@ public class ASCreativeModeTabs {
                         output.accept(ExampleItemRegistry.EXAMPLE_PASSIVE_ABILITY_SPELLBOOK.get());
                         //output.accept(ExampleItemRegistry.EXAMPLE_PASSIVE_UNIQUE_ABILITY_SPELLBOOK.get());
                         //output.accept(ExampleItemRegistry.EXAMPLE_GUN.get());
-                        //output.accept(ExampleItemRegistry.EXAMPLE_AP_SWORD.get());
-                        //output.accept(ExampleItemRegistry.EXAMPLE_AP_MAGIC_SWORD.get());
+                        output.accept(ExampleItemRegistry.EXAMPLE_AP_SWORD.get());
+                        output.accept(ExampleItemRegistry.EXAMPLE_AP_MAGIC_SWORD.get());
                         output.accept(ExampleItemRegistry.EXAMPLE_LOOT_BAG.get());
                         output.accept(ExampleItemRegistry.EXAMPLE_IMPACT_FRAME_WHITE.get());
                         output.accept(ExampleItemRegistry.EXAMPLE_IMPACT_FRAME_RED.get());

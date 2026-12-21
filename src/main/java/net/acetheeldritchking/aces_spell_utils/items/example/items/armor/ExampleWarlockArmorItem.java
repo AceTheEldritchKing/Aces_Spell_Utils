@@ -1,6 +1,6 @@
 package net.acetheeldritchking.aces_spell_utils.items.example.items.armor;
 
-import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
+import io.redspace.ironsspellbooks.registries.AttributeRegistry;
 import net.acetheeldritchking.aces_spell_utils.AcesSpellUtils;
 import net.acetheeldritchking.aces_spell_utils.entity.armor.ExampleWarlockMaskModel;
 import net.acetheeldritchking.aces_spell_utils.entity.render.armor.EmissiveGenericCustomArmorRenderer;
@@ -14,7 +14,20 @@ import software.bernie.geckolib.renderer.GeoArmorRenderer;
 
 public class ExampleWarlockArmorItem extends ImbuableExtendedGeoArmorItem {
     public ExampleWarlockArmorItem(ArmorItem.Type slot, Item.Properties settings) {
-        super(ExampleArmorMaterialRegistry.EXAMPLE_ARMOR, slot, settings, schoolAttributesWithResistance(AttributeRegistry.ELDRITCH_SPELL_POWER, AttributeRegistry.MANA_REGEN, 150, 0.10F, 0.05F, 0.05F));
+        super(
+                ExampleArmorMaterialRegistry.EXAMPLE_ARMOR,
+                slot,
+                ExampleWarlockArmorItem.imbuable(settings, 1),
+                schoolAttributesWithResistance
+                        (
+                                AttributeRegistry.ELDRITCH_SPELL_POWER,
+                                AttributeRegistry.MANA_REGEN,
+                                150,
+                                0.10F,
+                                0.05F,
+                                0.05F
+                        )
+        );
     }
 
     private static final ResourceLocation LAYER = ResourceLocation.fromNamespaceAndPath(

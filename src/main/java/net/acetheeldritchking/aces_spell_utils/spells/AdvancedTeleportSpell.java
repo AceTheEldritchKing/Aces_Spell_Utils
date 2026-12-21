@@ -1,7 +1,6 @@
 package net.acetheeldritchking.aces_spell_utils.spells;
 
-import io.redspace.ironsspellbooks.api.spells.ICastData;
-import io.redspace.ironsspellbooks.api.util.Utils;
+import io.redspace.ironsspellbooks.util.Utils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.world.entity.LivingEntity;
@@ -111,7 +110,7 @@ public abstract class AdvancedTeleportSpell extends ExtendedAbstractSpell {
         }
     }
 
-    public static class AdvancedTeleportData implements ICastData
+    /*public static class AdvancedTeleportData implements ICastData
     {
         private Vec3 teleportTargetPos;
 
@@ -132,5 +131,5 @@ public abstract class AdvancedTeleportSpell extends ExtendedAbstractSpell {
         public void reset() {
             // Nada aqui
         }
-    }
+    }*/
 }

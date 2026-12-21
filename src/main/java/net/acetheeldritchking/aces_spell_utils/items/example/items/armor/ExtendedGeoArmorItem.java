@@ -1,8 +1,8 @@
 package net.acetheeldritchking.aces_spell_utils.items.example.items.armor;
 
 import com.google.common.base.Suppliers;
-import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
 import io.redspace.ironsspellbooks.item.weapons.AttributeContainer;
+import io.redspace.ironsspellbooks.registries.AttributeRegistry;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;

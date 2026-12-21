@@ -1,6 +1,6 @@
 package net.acetheeldritchking.aces_spell_utils.spells;
 
-import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
+import io.redspace.ironsspellbooks.spells.AbstractSpell;
 import io.redspace.skillcasting.animation.AnimationHolder;
 import io.redspace.skillcasting.data.CastContext;
 import net.acetheeldritchking.aces_spell_utils.utils.ASUtils;

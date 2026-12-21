@@ -1,8 +1,7 @@
 package net.acetheeldritchking.aces_spell_utils.spells;
 
-import io.redspace.ironsspellbooks.api.magic.MagicData;
-import io.redspace.ironsspellbooks.api.spells.SpellcastingComponentTypes;
 import io.redspace.ironsspellbooks.capabilities.magic.*;
+import io.redspace.ironsspellbooks.spells.SpellcastingComponentTypes;
 import io.redspace.skillcasting.data.CastContext;
 import io.redspace.skillcasting.data.recast.RecastConfig;
 import io.redspace.skillcasting.summon.SummonManager;

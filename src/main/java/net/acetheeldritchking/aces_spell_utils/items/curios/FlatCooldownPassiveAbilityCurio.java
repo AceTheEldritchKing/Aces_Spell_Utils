@@ -1,7 +1,7 @@
 package net.acetheeldritchking.aces_spell_utils.items.curios;
 
-import io.redspace.ironsspellbooks.api.util.Utils;
 import io.redspace.ironsspellbooks.item.curios.SimpleDescriptiveCurio;
+import io.redspace.ironsspellbooks.util.Utils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;

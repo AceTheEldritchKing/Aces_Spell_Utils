@@ -1,7 +1,7 @@
 package net.acetheeldritchking.aces_spell_utils.entity.mobs.goals;
 
-import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
 import io.redspace.ironsspellbooks.entity.mobs.abstract_spell_casting_mob.IDrinkPotions;
+import io.redspace.ironsspellbooks.spells.AbstractSpell;
 import io.redspace.skillcasting.registry.SkillRegistry;
 import io.redspace.skillcasting.util.SkillcastingUtils;
 import net.minecraft.util.Mth;

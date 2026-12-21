@@ -20,6 +20,24 @@ public class ASExtendedSwordItem extends SwordItem {
     }
 
     // For Preset Imbues
+    public ASExtendedSwordItem(Tier pTier, Properties properties, SkillData... skills) {
+        super(pTier, properties
+                .component(
+                        ComponentRegistry.IMBUED_SPELL_CONTAINER,
+                        ImbuedContainer.create(false, skills))
+        );
+    }
+
+    // Imbueable w/o needing to have a skill attached to it
+    public ASExtendedSwordItem(Tier pTier, Properties properties, int slots) {
+        super(pTier, properties
+                .component(
+                        ComponentRegistry.IMBUED_SPELL_CONTAINER,
+                        ImbuedContainer.create(false, slots))
+        );
+    }
+
+    // For Preset Imbues
     public static Properties imbued(Properties properties, SkillData... skills) {
         return properties.component(
                 ComponentRegistry.IMBUED_SPELL_CONTAINER,

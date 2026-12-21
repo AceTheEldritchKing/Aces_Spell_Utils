@@ -156,7 +156,7 @@ dependencies {
     // PLAYER ANIMATOR ********************************************************************************************
     //compileOnly "dev.kosmx.player-anim:player-animation-lib-forge:${player_animator_version}"
     //implementation "dev.kosmx.player-anim:player-animation-lib-forge:${player_animator_version}"
-    implementation "curse.maven:playeranimator-658587:6024462"
+    implementation "curse.maven:playeranimator-658587:7389814"
     //jarJar(group: "dev.kosmx.player-anim", name: "player-animation-lib-forge", version: "[${player_animator_version},${player_animator_version}]")
 
     // TETRA ******************************************************************************************************

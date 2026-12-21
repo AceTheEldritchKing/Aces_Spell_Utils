@@ -2,8 +2,8 @@ package net.acetheeldritchking.aces_spell_utils.items.example.items.curios;
 
 import com.google.common.collect.LinkedHashMultimap;
 import com.google.common.collect.Multimap;
-import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
 import io.redspace.ironsspellbooks.entity.spells.comet.Comet;
+import io.redspace.ironsspellbooks.registries.AttributeRegistry;
 import net.acetheeldritchking.aces_spell_utils.items.curios.SheathCurioItem;
 import net.acetheeldritchking.aces_spell_utils.registries.ASAttributeRegistry;
 import net.acetheeldritchking.aces_spell_utils.registries.ExampleItemRegistry;
@@ -54,7 +54,7 @@ public class ExampleSheathCurioItem extends SheathCurioItem {
                     comet.setPos(victim.getX(), victim.getY() + 7, victim.getZ());
                     var trajectory = new Vec3(0.05F, -0.85F, 0).normalize();
                     comet.shoot(trajectory, 0.045F);
-                    comet.setExplosionRadius(4.5F);
+                    //comet.setExplosionRadius(4.5F);
 
                     player.level().addFreshEntity(comet);
                 }

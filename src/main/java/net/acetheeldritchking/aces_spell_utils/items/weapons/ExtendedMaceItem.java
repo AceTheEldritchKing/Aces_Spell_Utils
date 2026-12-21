@@ -19,6 +19,20 @@ public class ExtendedMaceItem extends MaceItem {
     }
 
     // For Preset Imbues
+    public ExtendedMaceItem(Properties properties, SkillData... skills) {
+        super(properties.component(
+                ComponentRegistry.IMBUED_SPELL_CONTAINER,
+                ImbuedContainer.create(false, skills)));
+    }
+
+    // Imbueable w/o needing to have a skill attached to it
+    public ExtendedMaceItem(Properties properties, int slots) {
+        super(properties.component(
+                ComponentRegistry.IMBUED_SPELL_CONTAINER,
+                ImbuedContainer.create(false, slots)));
+    }
+
+    // For Preset Imbues
     public static Properties imbued(Properties properties, SkillData... skills) {
         return properties.component(
                 ComponentRegistry.IMBUED_SPELL_CONTAINER,

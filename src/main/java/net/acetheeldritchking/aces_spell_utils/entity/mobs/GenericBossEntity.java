@@ -1,6 +1,6 @@
 package net.acetheeldritchking.aces_spell_utils.entity.mobs;
 
-import io.redspace.ironsspellbooks.api.network.IClientEventEntity;
+import io.redspace.ironsspellbooks.entity.mobs.IClientEventEntity;
 import io.redspace.ironsspellbooks.entity.mobs.abstract_spell_casting_mob.AbstractSpellCastingMob;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;

@@ -1,10 +1,8 @@
 package net.acetheeldritchking.aces_spell_utils.registries;
 
-import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
-import io.redspace.ironsspellbooks.api.spells.SchoolType;
-import io.redspace.ironsspellbooks.api.spells.SpellcastingComponentTypes;
 import io.redspace.ironsspellbooks.damage.ISSDamageTypes;
 import io.redspace.ironsspellbooks.registries.SoundRegistry;
+import io.redspace.ironsspellbooks.spells.SchoolType;
 import io.redspace.ironsspellbooks.util.ModTags;
 import net.acetheeldritchking.aces_spell_utils.AcesSpellUtils;
 import net.acetheeldritchking.aces_spell_utils.utils.ASTags;
@@ -18,7 +16,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.function.Supplier;
 
-import static io.redspace.ironsspellbooks.api.registry.SchoolRegistry.SCHOOL_REGISTRY_KEY;
+import static io.redspace.ironsspellbooks.registries.SchoolRegistry.SCHOOL_REGISTRY_KEY;
 
 public class ASSchoolRegistry {
     private static final DeferredRegister<SchoolType> ASU_SCHOOLS = DeferredRegister.create(SCHOOL_REGISTRY_KEY, AcesSpellUtils.MOD_ID);

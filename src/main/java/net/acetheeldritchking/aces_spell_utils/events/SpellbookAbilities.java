@@ -40,7 +40,7 @@ public class SpellbookAbilities {
         }
     }
 
-    @SubscribeEvent
+    /*@SubscribeEvent
     public static void exampleAbility2(LivingIncomingDamageEvent event)
     {
         var sheath = ((ExamplePassiveAbilityUniqueSpellbook) ExampleItemRegistry.EXAMPLE_PASSIVE_UNIQUE_ABILITY_SPELLBOOK.get());
@@ -65,5 +65,5 @@ public class SpellbookAbilities {
                 }
             }
         }
-    }
+    }*/
 }

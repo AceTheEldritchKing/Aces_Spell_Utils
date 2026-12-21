@@ -1,6 +1,9 @@
 package net.acetheeldritchking.aces_spell_utils.items.weapons.maces;
 
-import io.redspace.ironsspellbooks.api.util.Utils;
+import io.redspace.ironsspellbooks.item.spell_containers.ImbuedContainer;
+import io.redspace.ironsspellbooks.registries.ComponentRegistry;
+import io.redspace.ironsspellbooks.util.Utils;
+import io.redspace.skillcasting.data.skill.SkillData;
 import net.acetheeldritchking.aces_spell_utils.items.weapons.ExtendedMaceItem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
@@ -13,6 +16,20 @@ import java.util.List;
 public class ActiveAndPassiveAbilityMaceItem extends ExtendedMaceItem {
     public ActiveAndPassiveAbilityMaceItem(Properties properties) {
         super(properties);
+    }
+
+    // For Preset Imbues
+    public ActiveAndPassiveAbilityMaceItem(Properties properties, SkillData... skills) {
+        super(properties.component(
+                ComponentRegistry.IMBUED_SPELL_CONTAINER,
+                ImbuedContainer.create(false, skills)));
+    }
+
+    // Imbueable w/o needing to have a skill attached to it
+    public ActiveAndPassiveAbilityMaceItem(Properties properties, int slots) {
+        super(properties.component(
+                ComponentRegistry.IMBUED_SPELL_CONTAINER,
+                ImbuedContainer.create(false, slots)));
     }
 
     public int getPassiveCooldownTicks() {

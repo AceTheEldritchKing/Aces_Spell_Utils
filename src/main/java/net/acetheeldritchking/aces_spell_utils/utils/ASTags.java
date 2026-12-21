@@ -1,7 +1,5 @@
 package net.acetheeldritchking.aces_spell_utils.utils;
 
-import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
-import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
 import io.redspace.skillcasting.data.AbstractSkill;
 import io.redspace.skillcasting.registry.SkillcastingRegistries;
 import net.acetheeldritchking.aces_spell_utils.AcesSpellUtils;
