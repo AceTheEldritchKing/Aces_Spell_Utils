@@ -3,6 +3,7 @@ package net.acetheeldritchking.aces_spell_utils.registries;
 import io.redspace.ironsspellbooks.item.curios.CurioBaseItem;
 import net.acetheeldritchking.aces_spell_utils.AcesSpellUtils;
 import net.acetheeldritchking.aces_spell_utils.items.example.items.armor.ExampleWarlockArmorItem;
+import net.acetheeldritchking.aces_spell_utils.items.example.items.armor.ImbuableExtendedGeoArmorItem;
 import net.acetheeldritchking.aces_spell_utils.items.example.items.curios.ExampleImbueCurioItem;
 import net.acetheeldritchking.aces_spell_utils.items.example.items.curios.ExamplePassiveAbilitySpellbook;
 import net.acetheeldritchking.aces_spell_utils.items.example.items.curios.ExamplePresetCurioItem;
@@ -77,7 +78,7 @@ public class ExampleItemRegistry {
 
     // Armor
     public static final DeferredHolder<Item, Item> EXAMPLE_ARMOR_HELMET = ITEMS.register("example_armor_helmet", () -> new ExampleWarlockArmorItem(ArmorItem.Type.HELMET, new Item.Properties().fireResistant().stacksTo(1).durability(ArmorItem.Type.HELMET.getDurability(40))));
-    public static final DeferredHolder<Item, Item> EXAMPLE_ARMOR_CHESTPLATE = ITEMS.register("example_armor_chestplate", () -> new ExampleWarlockArmorItem(ArmorItem.Type.CHESTPLATE, new Item.Properties().stacksTo(1).fireResistant().durability(ArmorItem.Type.CHESTPLATE.getDurability(40))));
+    public static final DeferredHolder<Item, Item> EXAMPLE_ARMOR_CHESTPLATE = ITEMS.register("example_armor_chestplate", () -> new ExampleWarlockArmorItem(ArmorItem.Type.CHESTPLATE, ImbuableExtendedGeoArmorItem.imbuable(new Item.Properties().stacksTo(1).fireResistant().durability(ArmorItem.Type.CHESTPLATE.getDurability(40)), 2)));
     public static final DeferredHolder<Item, Item> EXAMPLE_ARMOR_LEGGINGS = ITEMS.register("example_armor_leggings", () -> new ExampleWarlockArmorItem(ArmorItem.Type.LEGGINGS, new Item.Properties().stacksTo(1).fireResistant().durability(ArmorItem.Type.LEGGINGS.getDurability(40))));
     public static final DeferredHolder<Item, Item> EXAMPLE_ARMOR_BOOTS = ITEMS.register("example_armor_boots", () -> new ExampleWarlockArmorItem(ArmorItem.Type.BOOTS, new Item.Properties().fireResistant().stacksTo(1).durability(ArmorItem.Type.BOOTS.getDurability(40))));
 

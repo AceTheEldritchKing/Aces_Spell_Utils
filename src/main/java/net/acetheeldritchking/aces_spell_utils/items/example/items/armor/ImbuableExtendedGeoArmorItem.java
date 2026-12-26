@@ -22,7 +22,7 @@ public class ImbuableExtendedGeoArmorItem extends ExtendedGeoArmorItem {
     }
 
     // For Preset Imbues
-    public static Properties imbued(Properties properties, SkillData... skills) {
+    public static Item.Properties imbued(Properties properties, SkillData... skills) {
         return properties.component(
                 ComponentRegistry.IMBUED_SPELL_CONTAINER,
                 ImbuedContainer.create(true, skills)

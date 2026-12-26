@@ -17,7 +17,7 @@ public class ExampleWarlockArmorItem extends ImbuableExtendedGeoArmorItem {
         super(
                 ExampleArmorMaterialRegistry.EXAMPLE_ARMOR,
                 slot,
-                ExampleWarlockArmorItem.imbuable(settings, 1),
+                settings,
                 schoolAttributesWithResistance
                         (
                                 AttributeRegistry.ELDRITCH_SPELL_POWER,
