@@ -129,6 +129,7 @@ repositories {
             includeGroup("software.bernie.geckolib")
         }
     }
+
     maven { url = "https://maven.theillusivec4.top" }
     maven { url = "https://cursemaven.com" }
     maven { url = "https://maven.blamejared.com" }
@@ -145,6 +146,9 @@ dependencies {
     // IRONS LIB
     implementation "io.redspace:irons_lib:${irons_lib_version}"
     //implementation "curse.maven:irons-lib-1492763:8973642"
+
+    // SKILLCASTING
+    implementation "io.redspace:skillcasting:1.21.1-1.0.0-SNAPSHOT"
 
     // GECKOLIB ***************************************************************************************************
     implementation "curse.maven:geckolib-388172:6304958"

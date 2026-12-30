@@ -2,7 +2,7 @@ package net.acetheeldritchking.aces_spell_utils.spells;
 
 import io.redspace.ironsspellbooks.spells.AbstractSpell;
 import io.redspace.skillcasting.animation.AnimationHolder;
-import io.redspace.skillcasting.data.CastContext;
+import io.redspace.skillcasting.cast.CastContext;
 import net.acetheeldritchking.aces_spell_utils.utils.ASUtils;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementProgress;

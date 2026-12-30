@@ -3,9 +3,9 @@ package net.acetheeldritchking.aces_spell_utils.entity.mobs;
 import io.redspace.ironsspellbooks.entity.mobs.abstract_spell_casting_mob.AbstractSpellCastingMob;
 import io.redspace.ironsspellbooks.spells.fire.BurningDashSpell;
 import io.redspace.skillcasting.animation.AnimationHolder;
-import io.redspace.skillcasting.data.AbstractSkill;
-import io.redspace.skillcasting.data.SkillcastingData;
-import io.redspace.skillcasting.data.cast.CastType;
+import io.redspace.skillcasting.cast.CastType;
+import io.redspace.skillcasting.cast.SkillcastingData;
+import io.redspace.skillcasting.skill.AbstractSkill;
 import net.acetheeldritchking.aces_spell_utils.AcesSpellUtils;
 import net.acetheeldritchking.aces_spell_utils.utils.ASTags;
 import net.acetheeldritchking.aces_spell_utils.utils.ASUtils;
@@ -109,7 +109,7 @@ public abstract class UniqueAbstractSpellCastingMob extends AbstractSpellCasting
 
     protected PlayState predicate(AnimationState event)
     {
-        if (isAnimating())
+        if (isCasting())
         {
             return PlayState.STOP;
         }
@@ -129,7 +129,7 @@ public abstract class UniqueAbstractSpellCastingMob extends AbstractSpellCasting
 
     protected PlayState castingPredicate(AnimationState event)
     {
-        if (isAnimating())
+        if (!isCasting())
         {
             return PlayState.STOP;
         }

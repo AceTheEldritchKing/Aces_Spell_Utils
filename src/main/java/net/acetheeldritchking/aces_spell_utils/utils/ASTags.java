@@ -1,7 +1,7 @@
 package net.acetheeldritchking.aces_spell_utils.utils;
 
-import io.redspace.skillcasting.data.AbstractSkill;
 import io.redspace.skillcasting.registry.SkillcastingRegistries;
+import io.redspace.skillcasting.skill.AbstractSkill;
 import net.acetheeldritchking.aces_spell_utils.AcesSpellUtils;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;

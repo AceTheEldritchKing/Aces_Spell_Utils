@@ -2,7 +2,7 @@ package net.acetheeldritchking.aces_spell_utils.items.example.items.weapons;
 
 import io.redspace.ironsspellbooks.item.ExtendedSwordItem;
 import io.redspace.ironsspellbooks.registries.SpellRegistry;
-import io.redspace.skillcasting.data.skill.SkillData;
+import io.redspace.skillcasting.skill.SkillData;
 import net.acetheeldritchking.aces_spell_utils.items.weapons.ActiveAndPassiveAbilitySwordItem;
 import net.acetheeldritchking.aces_spell_utils.utils.ASRarities;
 import net.minecraft.world.item.Item;

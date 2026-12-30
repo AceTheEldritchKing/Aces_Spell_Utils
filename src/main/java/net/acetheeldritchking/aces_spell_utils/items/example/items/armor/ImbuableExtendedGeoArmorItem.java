@@ -3,7 +3,7 @@ package net.acetheeldritchking.aces_spell_utils.items.example.items.armor;
 import io.redspace.ironsspellbooks.item.spell_containers.ImbuedContainer;
 import io.redspace.ironsspellbooks.item.weapons.AttributeContainer;
 import io.redspace.ironsspellbooks.registries.ComponentRegistry;
-import io.redspace.skillcasting.data.skill.SkillData;
+import io.redspace.skillcasting.skill.SkillData;
 import net.minecraft.core.Holder;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;

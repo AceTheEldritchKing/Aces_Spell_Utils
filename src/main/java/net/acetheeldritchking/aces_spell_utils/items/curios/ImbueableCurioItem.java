@@ -3,7 +3,7 @@ package net.acetheeldritchking.aces_spell_utils.items.curios;
 import io.redspace.ironsspellbooks.item.curios.SimpleDescriptiveCurio;
 import io.redspace.ironsspellbooks.item.spell_containers.ImbuedContainer;
 import io.redspace.ironsspellbooks.registries.ComponentRegistry;
-import io.redspace.skillcasting.data.skill.SkillData;
+import io.redspace.skillcasting.skill.SkillData;
 import net.minecraft.world.item.Item;
 
 public class ImbueableCurioItem extends SimpleDescriptiveCurio {

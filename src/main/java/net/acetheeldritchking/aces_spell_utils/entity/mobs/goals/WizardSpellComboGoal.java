@@ -2,6 +2,7 @@ package net.acetheeldritchking.aces_spell_utils.entity.mobs.goals;
 
 import io.redspace.ironsspellbooks.entity.mobs.abstract_spell_casting_mob.IDrinkPotions;
 import io.redspace.ironsspellbooks.spells.AbstractSpell;
+import io.redspace.skillcasting.cast.SkillcastingManager;
 import io.redspace.skillcasting.registry.SkillRegistry;
 import io.redspace.skillcasting.util.SkillcastingUtils;
 import net.minecraft.util.Mth;
@@ -108,7 +109,7 @@ public class WizardSpellComboGoal<T extends PathfinderMob & IDrinkPotions> exten
                 AbstractSpell currentSpell = spells.get(firstSpell);
                 int spellLevel = (int) (currentSpell.getMaxLevel() * Mth.lerp(mob.getRandom().nextFloat(), minSpellQuality, maxSpellQuality));
                 spellLevel = Math.max(spellLevel, 1);
-                SkillcastingUtils.initiateMobCast(mob, SkillRegistry.holder(currentSpell), spellLevel, null);
+                SkillcastingManager.initiateMobCast(mob, SkillRegistry.holder(currentSpell), spellLevel, null);
 
                 firstSpell++;
                 stop();

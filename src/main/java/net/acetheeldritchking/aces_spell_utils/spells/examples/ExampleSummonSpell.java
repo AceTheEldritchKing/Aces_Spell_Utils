@@ -5,9 +5,10 @@ import io.redspace.ironsspellbooks.entity.mobs.SummonedSkeleton;
 import io.redspace.ironsspellbooks.registries.SchoolRegistry;
 import io.redspace.ironsspellbooks.spells.SpellRarity;
 import io.redspace.ironsspellbooks.spells.SpellcastingComponentTypes;
-import io.redspace.skillcasting.data.CastContext;
-import io.redspace.skillcasting.data.cast.CastType;
-import io.redspace.skillcasting.data.cast.PositionAnchor;
+import io.redspace.skillcasting.cast.CastContext;
+import io.redspace.skillcasting.cast.CastType;
+import io.redspace.skillcasting.cast.PositionAnchor;
+import io.redspace.skillcasting.registry.SkillcastingComponentTypes;
 import net.acetheeldritchking.aces_spell_utils.AcesSpellUtils;
 import net.acetheeldritchking.aces_spell_utils.spells.AbstractSummonSpell;
 import net.acetheeldritchking.aces_spell_utils.utils.AcesSpellUtilsConfig;
@@ -70,7 +71,7 @@ public class ExampleSummonSpell extends AbstractSummonSpell {
             return;
         }
 
-        int count = castContext.getOrDefault(SpellcastingComponentTypes.SUMMON_COUNT, 0);
+        int count = castContext.getOrDefault(SkillcastingComponentTypes.SUMMON_COUNT, summonCount(castContext));
 
         for (int i = 0; i < count; i++)
         {

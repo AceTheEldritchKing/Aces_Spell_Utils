@@ -1,8 +1,7 @@
 package net.acetheeldritchking.aces_spell_utils.registries;
 
 import io.redspace.ironsspellbooks.spells.AbstractSpell;
-import io.redspace.ironsspellbooks.spells.ice.IcicleSpell;
-import io.redspace.skillcasting.data.AbstractSkill;
+import io.redspace.skillcasting.skill.AbstractSkill;
 import net.acetheeldritchking.aces_spell_utils.AcesSpellUtils;
 import net.acetheeldritchking.aces_spell_utils.spells.examples.ExampleAdvancedTPSpell;
 import net.acetheeldritchking.aces_spell_utils.spells.examples.ExampleExtendedSpell;

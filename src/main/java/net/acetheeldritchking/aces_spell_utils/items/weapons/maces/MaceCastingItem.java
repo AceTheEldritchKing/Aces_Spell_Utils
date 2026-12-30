@@ -2,8 +2,8 @@ package net.acetheeldritchking.aces_spell_utils.items.weapons.maces;
 
 import io.redspace.ironsspellbooks.item.spell_containers.ImbuedContainer;
 import io.redspace.ironsspellbooks.registries.ComponentRegistry;
-import io.redspace.skillcasting.data.skill.SkillData;
 import io.redspace.skillcasting.registry.SkillcastingDataComponents;
+import io.redspace.skillcasting.skill.SkillData;
 import net.minecraft.util.Unit;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;

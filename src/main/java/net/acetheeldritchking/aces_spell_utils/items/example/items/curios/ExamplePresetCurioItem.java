@@ -2,7 +2,7 @@ package net.acetheeldritchking.aces_spell_utils.items.example.items.curios;
 
 import io.redspace.ironsspellbooks.compat.Curios;
 import io.redspace.ironsspellbooks.registries.SpellRegistry;
-import io.redspace.skillcasting.data.skill.SkillData;
+import io.redspace.skillcasting.skill.SkillData;
 import net.acetheeldritchking.aces_spell_utils.items.curios.ImbueableCurioItem;
 
 public class ExamplePresetCurioItem extends ImbueableCurioItem {

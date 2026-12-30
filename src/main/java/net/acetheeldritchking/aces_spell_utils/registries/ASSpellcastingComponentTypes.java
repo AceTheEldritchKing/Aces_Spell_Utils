@@ -1,7 +1,7 @@
 package net.acetheeldritchking.aces_spell_utils.registries;
 
 import com.mojang.serialization.Codec;
-import io.redspace.skillcasting.data.component.ComponentType;
+import io.redspace.skillcasting.component.ComponentType;
 import io.redspace.skillcasting.registry.SkillcastingRegistries;
 import net.acetheeldritchking.aces_spell_utils.AcesSpellUtils;
 import net.minecraft.network.codec.ByteBufCodecs;

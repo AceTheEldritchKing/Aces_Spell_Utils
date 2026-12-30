@@ -2,8 +2,9 @@ package net.acetheeldritchking.aces_spell_utils.spells;
 
 import io.redspace.ironsspellbooks.capabilities.magic.*;
 import io.redspace.ironsspellbooks.spells.SpellcastingComponentTypes;
-import io.redspace.skillcasting.data.CastContext;
-import io.redspace.skillcasting.data.recast.RecastConfig;
+import io.redspace.skillcasting.cast.CastContext;
+import io.redspace.skillcasting.recast.RecastConfig;
+import io.redspace.skillcasting.registry.SkillcastingComponentTypes;
 import io.redspace.skillcasting.summon.SummonManager;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -32,7 +33,7 @@ public abstract class AbstractSummonSpell extends ExtendedAbstractSpell {
     @Override
     public void buildContextComponents(CastContext castContext) {
         super.buildContextComponents(castContext);
-        castContext.set(SpellcastingComponentTypes.SUMMON_COUNT, summonCount(castContext));
+        castContext.set(SkillcastingComponentTypes.SUMMON_COUNT, summonCount(castContext));
     }
 
     @Override
